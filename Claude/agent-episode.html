@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>Claude CCAO-F - Page 62</title>
+</head>
+<body class="bg-slate-950 text-slate-100">
+<header class="bg-emerald-800 p-6">
+<p class="text-emerald-200 text-sm">CLAUDE CCAO-F • PAGE 62</p>
+<h1 class="text-2xl font-bold mt-2">Agent Memory: Episodic, Semantic & Working Memory</h1>
+<p class="text-emerald-100 mt-2">How an agent stores and retrieves useful information over time.</p>
+</header>
+<main class="max-w-4xl mx-auto p-5 space-y-6">
+
+<div class="bg-slate-800 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-emerald-300">1. What is Agent Memory?</h2>
+<p class="mt-3">Agent memory is information an agent can retain or retrieve to support its tasks across interactions.</p>
+<div class="bg-emerald-950 p-4 rounded-lg mt-4">
+<p class="font-semibold text-emerald-200">ELI10 analogy</p>
+<p class="text-sm mt-1">Think about a student. They remember what they are doing right now, remember yesterday's lesson and also remember general facts they learned months ago. These are different kinds of memory.</p>
+</div>
+<p class="text-sm text-slate-300 mt-3">A model does not automatically remember every past conversation. Memory requires an application or platform mechanism that stores and retrieves information.</p>
+</div>
+
+<div class="bg-slate-800 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-emerald-300">2. Three Useful Memory Categories</h2>
+<div class="space-y-3 mt-3">
+<div class="bg-slate-900 p-4 rounded-lg">
+<h3 class="font-bold text-sky-300">Working Memory</h3>
+<p class="text-sm mt-2">Information needed for the current task or conversation.</p>
+<p class="text-sm text-slate-400 mt-2">Example: The order ID being checked right now.</p>
+</div>
+<div class="bg-slate-900 p-4 rounded-lg">
+<h3 class="font-bold text-emerald-300">Episodic Memory</h3>
+<p class="text-sm mt-2">Records of specific past events or interactions.</p>
+<p class="text-sm text-slate-400 mt-2">Example: A customer reported a damaged product last Tuesday.</p>
+</div>
+<div class="bg-slate-900 p-4 rounded-lg">
+<h3 class="font-bold text-purple-300">Semantic Memory</h3>
+<p class="text-sm mt-2">General facts, concepts and knowledge.</p>
+<p class="text-sm text-slate-400 mt-2">Example: The company's standard return policy is 30 days.</p>
+</div>
+</div>
+</div>
+
+<div class="bg-slate-800 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-emerald-300">3. Compare the Memory Types</h2>
+<div class="overflow-x-auto mt-3">
+<table class="w-full text-sm border border-slate-700">
+<tr class="bg-slate-700"><th class="p-3 text-left">Type</th><th class="p-3 text-left">Main question</th><th class="p-3 text-left">Example</th></tr>
+<tr><td class="p-3 border-t border-slate-700">Working</td><td class="p-3 border-t border-slate-700">What am I doing now?</td><td class="p-3 border-t border-slate-700">Current order ID</td></tr>
+<tr><td class="p-3 border-t border-slate-700">Episodic</td><td class="p-3 border-t border-slate-700">What happened before?</td><td class="p-3 border-t border-slate-700">Previous complaint</td></tr>
+<tr><td class="p-3 border-t border-slate-700">Semantic</td><td class="p-3 border-t border-slate-700">What do I know?</td><td class="p-3 border-t border-slate-700">Return policy</td></tr>
+</table>
+</div>
+</div>
+
+<div class="bg-slate-800 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-emerald-300">4. How Does an Agent Use Memory?</h2>
+<div class="bg-slate-900 p-4 rounded-lg mt-3 space-y-2 text-center">
+<div class="bg-indigo-900 p-3 rounded-lg font-semibold">New customer request</div>
+<div class="text-emerald-300">↓</div>
+<div class="bg-indigo-900 p-3 rounded-lg font-semibold">Identify required information</div>
+<div class="text-emerald-300">↓</div>
+<div class="bg-indigo-900 p-3 rounded-lg font-semibold">Retrieve relevant memory</div>
+<div class="text-emerald-300">↓</div>
+<div class="bg-indigo-900 p-3 rounded-lg font-semibold">Combine with current context</div>
+<div class="text-emerald-300">↓</div>
+<div class="bg-emerald-900 p-3 rounded-lg font-semibold">Generate response or take action</div>
+</div>
+<p class="text-sm text-slate-300 mt-3">The agent should retrieve only information relevant to the current task instead of loading everything into the prompt.</p>
+</div>
+
+<div class="bg-slate-800 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-emerald-300">5. Memory Is Not the Same as Context</h2>
+<div class="grid md:grid-cols-2 gap-3 mt-3">
+<div class="bg-slate-900 p-4 rounded-lg">
+<h3 class="font-bold text-sky-300">Context</h3>
+<p class="text-sm mt-2">Information currently supplied to the model for a particular request.</p>
+<p class="text-xs text-slate-400 mt-2">Analogy: Papers currently on your desk.</p>
+</div>
+<div class="bg-slate-900 p-4 rounded-lg">
+<h3 class="font-bold text-purple-300">Memory</h3>
+<p class="text-sm mt-2">Information stored for possible future retrieval.</p>
+<p class="text-xs text-slate-400 mt-2">Analogy: Files stored in your cabinet.</p>
+</div>
+</div>
+<p class="text-sm text-slate-300 mt-3">Stored memory must be retrieved and placed into context before it can influence the model's next response.</p>
+</div>
+
+<div class="bg-slate-800 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-emerald-300">6. Common Memory Failures</h2>
+<div class="space-y-3 mt-3">
+<div class="bg-slate-900 p-3 rounded-lg">
+<p class="font-bold text-red-300">Stale memory</p>
+<p class="text-sm mt-1">Old information is used even though circumstances have changed.</p>
+</div>
+<div class="bg-slate-900 p-3 rounded-lg">
+<p class="font-bold text-amber-300">Incorrect memory</p>
+<p class="text-sm mt-1">The system stores a wrong assumption as a fact.</p>
+</div>
+<div class="bg-slate-900 p-3 rounded-lg">
+<p class="font-bold text-sky-300">Irrelevant retrieval</p>
+<p class="text-sm mt-1">Unrelated memories are added to the current prompt.</p>
+</div>
+<div class="bg-slate-900 p-3 rounded-lg">
+<p class="font-bold text-purple-300">Memory overflow</p>
+<p class="text-sm mt-1">Too much information consumes the available context window.</p>
+</div>
+</div>
+</div>
+
+<div class="bg-slate-800 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-emerald-300">7. Memory Governance and Privacy</h2>
+<ul class="list-disc ml-6 mt-3 space-y-2 text-sm text-slate-300">
+<li>Store only information that has a clear purpose.</li>
+<li>Apply access controls to stored information.</li>
+<li>Define retention and deletion rules.</li>
+<li>Allow correction of inaccurate information.</li>
+<li>Respect user consent and privacy requirements.</li>
+<li>Revalidate information that may become outdated.</li>
+</ul>
+<p class="text-amber-300 text-sm mt-3">Exam trap: More memory is not automatically better. Relevant, accurate and authorized memory is more valuable.</p>
+</div>
+
+<div class="bg-emerald-950 border border-emerald-700 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-emerald-200">8. CCAO-F Scenario Challenge</h2>
+<p class="text-sm mt-3">A customer contacts a support agent. The agent must use the current order ID, remember a previous complaint and apply the company's standard refund policy. Which mapping is correct?</p>
+<div class="space-y-2 text-sm mt-3">
+<p class="bg-slate-800 p-3 rounded-lg">A. Current order ID = semantic; previous complaint = working; refund policy = episodic.</p>
+<p class="bg-slate-800 p-3 rounded-lg">B. Current order ID = working; previous complaint = episodic; refund policy = semantic.</p>
+<p class="bg-slate-800 p-3 rounded-lg">C. All three are working memory.</p>
+<p class="bg-slate-800 p-3 rounded-lg">D. All three are episodic memory.</p>
+</div>
+<details class="mt-4 bg-slate-900 p-4 rounded-lg">
+<summary class="cursor-pointer text-emerald-300 font-semibold">Reveal answer</summary>
+<p class="font-bold text-emerald-300 mt-3">Correct answer: B</p>
+<p class="text-sm mt-2">The current order belongs to the active task, the previous complaint is a specific past event, and the refund policy is general knowledge.</p>
+</details>
+</div>
+
+<div class="bg-slate-800 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-emerald-300">9. Notebook Revision</h2>
+<ul class="list-disc ml-6 mt-3 space-y-2 text-sm text-slate-300">
+<li>Working memory = current task information.</li>
+<li>Episodic memory = specific past events.</li>
+<li>Semantic memory = general facts and knowledge.</li>
+<li>Context = information currently supplied to the model.</li>
+<li>Memory = stored information for future retrieval.</li>
+<li>Retrieve only relevant information.</li>
+<li>Protect memory with privacy and access controls.</li>
+<li>Check for stale and inaccurate information.</li>
+</ul>
+</div>
+</main>
+<footer class="text-center text-slate-500 text-sm p-6">Claude CCAO-F Preparation • Page 62</footer>
+</body>
+</html>
