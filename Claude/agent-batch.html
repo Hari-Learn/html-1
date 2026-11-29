@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>Claude CCAO-F - Page 60</title>
+</head>
+<body class="bg-slate-950 text-slate-100">
+<header class="bg-blue-800 p-6">
+<p class="text-blue-200 text-sm">CLAUDE CCAO-F • PAGE 60</p>
+<h1 class="text-2xl font-bold mt-2">Batch Processing vs Concurrent API Requests</h1>
+<p class="text-blue-100 mt-2">Choosing the right processing strategy for large workloads.</p>
+</header>
+<main class="max-w-4xl mx-auto p-5 space-y-6">
+
+<div class="bg-slate-800 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-blue-300">1. What is Batch Processing?</h2>
+<p class="mt-3">Batch processing means collecting multiple independent tasks and submitting them together for asynchronous processing.</p>
+<div class="bg-blue-950 p-4 rounded-lg mt-4">
+<p class="font-semibold text-blue-200">ELI10 analogy</p>
+<p class="text-sm mt-1">Instead of sending 1,000 letters individually to the post office, you pack them into a large shipment and send them together.</p>
+</div>
+<p class="text-sm text-slate-300 mt-3">Example: Classifying 50,000 product reviews overnight.</p>
+</div>
+
+<div class="bg-slate-800 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-blue-300">2. What is Concurrent Processing?</h2>
+<p class="mt-2">Concurrency means processing multiple requests during overlapping time periods.</p>
+<div class="bg-slate-900 rounded-lg p-4 mt-3">
+<p class="text-center font-semibold">Three requests start together</p>
+<div class="grid grid-cols-3 gap-2 mt-3 text-center text-sm">
+<div class="bg-indigo-900 p-3 rounded">Request A</div>
+<div class="bg-indigo-900 p-3 rounded">Request B</div>
+<div class="bg-indigo-900 p-3 rounded">Request C</div>
+</div>
+<p class="text-center text-blue-300 mt-3">↓ ↓ ↓</p>
+<div class="bg-emerald-900 p-3 rounded text-center">Results arrive independently</div>
+</div>
+<p class="text-sm text-slate-300 mt-3">Example: Three customers ask questions simultaneously and each needs a quick answer.</p>
+</div>
+
+<div class="bg-slate-800 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-blue-300">3. Batch vs Concurrency</h2>
+<div class="overflow-x-auto mt-3">
+<table class="w-full text-sm border border-slate-700">
+<tr class="bg-slate-700"><th class="p-3 text-left">Feature</th><th class="p-3 text-left">Batch</th><th class="p-3 text-left">Concurrency</th></tr>
+<tr><td class="p-3 border-t border-slate-700">Execution</td><td class="p-3 border-t border-slate-700">Asynchronous job</td><td class="p-3 border-t border-slate-700">Overlapping requests</td></tr>
+<tr><td class="p-3 border-t border-slate-700">Response need</td><td class="p-3 border-t border-slate-700">Can wait</td><td class="p-3 border-t border-slate-700">Usually faster feedback</td></tr>
+<tr><td class="p-3 border-t border-slate-700">Typical use</td><td class="p-3 border-t border-slate-700">Large offline workloads</td><td class="p-3 border-t border-slate-700">Live application traffic</td></tr>
+<tr><td class="p-3 border-t border-slate-700">Result</td><td class="p-3 border-t border-slate-700">Collected later</td><td class="p-3 border-t border-slate-700">Individual results</td></tr>
+</table>
+</div>
+</div>
+
+<div class="bg-slate-800 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-blue-300">4. When Should You Use Each?</h2>
+<div class="grid md:grid-cols-2 gap-3 mt-3">
+<div class="bg-slate-900 p-4 rounded-lg">
+<h3 class="font-bold text-emerald-300">Use batch</h3>
+<ul class="list-disc ml-5 text-sm mt-2 space-y-1 text-slate-300">
+<li>Nightly report generation</li>
+<li>Bulk document classification</li>
+<li>Large-scale content analysis</li>
+<li>Offline data enrichment</li>
+</ul>
+</div>
+<div class="bg-slate-900 p-4 rounded-lg">
+<h3 class="font-bold text-sky-300">Use concurrency</h3>
+<ul class="list-disc ml-5 text-sm mt-2 space-y-1 text-slate-300">
+<li>Live customer chat</li>
+<li>Interactive assistants</li>
+<li>Real-time support workflows</li>
+<li>Independent API operations</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="bg-slate-800 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-blue-300">5. The Danger of Unlimited Concurrency</h2>
+<p class="text-sm text-slate-300 mt-2">Launching thousands of requests simultaneously can overload your application or hit API rate limits.</p>
+<p class="font-semibold mt-3 text-red-300">Bad approach</p>
+<pre class="bg-slate-950 p-3 rounded-lg text-sm text-red-300 mt-2">Start 10,000 requests
+at the same time
+without any limit.</pre>
+<p class="font-semibold mt-3 text-emerald-300">Better approach</p>
+<pre class="bg-slate-950 p-3 rounded-lg text-sm text-green-300 mt-2">Set a concurrency limit.
+Queue excess requests.
+Respect rate limits.
+Retry transient failures carefully.</pre>
+</div>
+
+<div class="bg-slate-800 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-blue-300">6. Throughput vs Latency</h2>
+<div class="space-y-3 mt-3">
+<div class="bg-slate-900 p-3 rounded-lg">
+<p class="font-bold text-emerald-300">Throughput</p>
+<p class="text-sm mt-1">How many requests can be processed in a given period?</p>
+<p class="text-xs text-slate-400 mt-2">Example: 500 requests per minute.</p>
+</div>
+<div class="bg-slate-900 p-3 rounded-lg">
+<p class="font-bold text-sky-300">Latency</p>
+<p class="text-sm mt-1">How long does one request take?</p>
+<p class="text-xs text-slate-400 mt-2">Example: 1.5 seconds per response.</p>
+</div>
+</div>
+<p class="text-amber-300 text-sm mt-3">High throughput does not automatically mean low latency.</p>
+</div>
+
+<div class="bg-blue-950 border border-blue-700 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-blue-200">7. CCAO-F Scenario Challenge</h2>
+<p class="text-sm mt-3">An e-commerce company needs to classify 100,000 product reviews. Results are needed by the next morning, not immediately. Which approach is most suitable?</p>
+<div class="space-y-2 text-sm mt-3">
+<p class="bg-slate-800 p-3 rounded-lg">A. Send each review through a separate live request and wait for every response.</p>
+<p class="bg-slate-800 p-3 rounded-lg">B. Use an appropriate asynchronous batch workflow for the independent classification jobs.</p>
+<p class="bg-slate-800 p-3 rounded-lg">C. Send all requests simultaneously without limits.</p>
+<p class="bg-slate-800 p-3 rounded-lg">D. Use a single prompt containing all 100,000 reviews regardless of context limits.</p>
+</div>
+<details class="mt-4 bg-slate-900 p-4 rounded-lg">
+<summary class="cursor-pointer text-blue-300 font-semibold">Reveal answer</summary>
+<p class="font-bold text-emerald-300 mt-3">Correct answer: B</p>
+<p class="text-sm mt-2">The workload is large, independent and not time-sensitive. An asynchronous batch workflow is a natural fit. Each item must still be handled within the relevant API and batch limits.</p>
+</details>
+</div>
+
+<div class="bg-slate-800 p-5 rounded-xl">
+<h2 class="text-xl font-bold text-blue-300">8. Notebook Revision</h2>
+<ul class="list-disc ml-6 mt-3 space-y-2 text-sm text-slate-300">
+<li>Batch = group independent jobs for asynchronous processing.</li>
+<li>Concurrency = multiple requests overlap in execution.</li>
+<li>Batch suits offline workloads.</li>
+<li>Concurrency suits interactive traffic.</li>
+<li>Unlimited concurrency can trigger rate limits.</li>
+<li>Throughput = work completed per time period.</li>
+<li>Latency = time taken by an individual request.</li>
+</ul>
+</div>
+</main>
+<footer class="text-center text-slate-500 text-sm p-6">Claude CCAO-F Preparation • Page 60</footer>
+</body>
+</html>
