@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Page 65 - Model Migration</title>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <header class="bg-indigo-950 text-white p-6">
+    <p class="text-sm text-indigo-300">CLAUDE CCAO-F • PAGE 65</p>
+    <h1 class="text-2xl font-bold mt-2">Model Migration & Regression Testing</h1>
+    <p class="mt-2 text-indigo-200">How to upgrade a Claude model without damaging application behaviour.</p>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-5 space-y-5">
+    <div class="bg-white rounded-xl p-5 shadow">
+      <h2 class="text-xl font-bold">1. What is model migration?</h2>
+      <p class="mt-2">Imagine your application currently uses one Claude model. A newer model becomes available, and you want to upgrade.</p>
+      <div class="flex items-center justify-between gap-3 mt-5">
+        <div class="flex-1 bg-slate-100 rounded-lg p-4 text-center">
+          <p class="text-xs text-slate-500">Current</p>
+          <p class="font-bold mt-1">Model A</p>
+          <p class="text-xs mt-1">Production</p>
+        </div>
+        <div class="text-2xl text-indigo-600">→</div>
+        <div class="flex-1 bg-indigo-50 rounded-lg p-4 text-center">
+          <p class="text-xs text-indigo-600">Candidate</p>
+          <p class="font-bold mt-1">Model B</p>
+          <p class="text-xs mt-1">Testing</p>
+        </div>
+      </div>
+      <p class="mt-3 text-sm">A newer model is not automatically better for every task. It may behave differently, cost more or less, or have different latency.</p>
+    </div>
+
+    <div class="bg-white rounded-xl p-5 shadow">
+      <h2 class="text-xl font-bold">2. What is regression testing?</h2>
+      <p class="mt-2">Regression means something that previously worked stops working after a change.</p>
+      <div class="border rounded-lg overflow-hidden mt-4">
+        <div class="grid grid-cols-3 bg-slate-200 p-3 font-semibold text-sm">
+          <div>Test case</div><div>Model A</div><div>Model B</div>
+        </div>
+        <div class="grid grid-cols-3 p-3 text-sm border-t">
+          <div>Refund rules</div><div class="text-green-700">Pass</div><div class="text-red-700">Fail</div>
+        </div>
+        <div class="grid grid-cols-3 p-3 text-sm border-t">
+          <div>Order lookup</div><div class="text-green-700">Pass</div><div class="text-green-700">Pass</div>
+        </div>
+        <div class="grid grid-cols-3 p-3 text-sm border-t">
+          <div>Response format</div><div class="text-green-700">Pass</div><div class="text-red-700">Fail</div>
+        </div>
+      </div>
+      <p class="mt-3 text-sm">The same evaluation dataset should be run against both models so you can identify what changed.</p>
+    </div>
+
+    <div class="bg-white rounded-xl p-5 shadow">
+      <h2 class="text-xl font-bold">3. What should you compare?</h2>
+      <div class="grid grid-cols-2 gap-3 mt-4">
+        <div class="bg-blue-50 rounded-lg p-3">
+          <p class="font-bold">Quality</p>
+          <p class="text-sm mt-1">Accuracy, relevance and task completion.</p>
+        </div>
+        <div class="bg-blue-50 rounded-lg p-3">
+          <p class="font-bold">Safety</p>
+          <p class="text-sm mt-1">Policy compliance and unsafe actions.</p>
+        </div>
+        <div class="bg-blue-50 rounded-lg p-3">
+          <p class="font-bold">Latency</p>
+          <p class="text-sm mt-1">How quickly the response arrives.</p>
+        </div>
+        <div class="bg-blue-50 rounded-lg p-3">
+          <p class="font-bold">Cost</p>
+          <p class="text-sm mt-1">Token usage and overall request expense.</p>
+        </div>
+        <div class="bg-blue-50 rounded-lg p-3 col-span-2">
+          <p class="font-bold">Tool compatibility</p>
+          <p class="text-sm mt-1">Check tool selection, arguments, handoffs and structured outputs.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl p-5 shadow">
+      <h2 class="text-xl font-bold">4. Safe migration strategy</h2>
+      <ol class="list-decimal ml-5 mt-3 space-y-3 text-sm">
+        <li><b>Baseline:</b> Record the current model's performance.</li>
+        <li><b>Offline evaluation:</b> Test the candidate using the same dataset.</li>
+        <li><b>Shadow testing:</b> Send representative requests to the candidate without letting it control real customer actions.</li>
+        <li><b>Canary rollout:</b> Route a small portion of production traffic to the candidate.</li>
+        <li><b>Monitor:</b> Compare safety, quality, latency and cost.</li>
+        <li><b>Rollback:</b> Return to the previous model if critical metrics deteriorate.</li>
+      </ol>
+    </div>
+
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+      <h2 class="font-bold text-lg">5. Shadow vs Canary testing</h2>
+      <div class="mt-3 space-y-3 text-sm">
+        <div>
+          <p class="font-bold">Shadow testing</p>
+          <p>The candidate receives copied requests and its output is evaluated, but it does not perform the live action.</p>
+        </div>
+        <div>
+          <p class="font-bold">Canary deployment</p>
+          <p>A small percentage of real traffic is served by the candidate model.</p>
+        </div>
+      </div>
+      <p class="mt-3 text-sm font-semibold">Remember: Shadow = observe. Canary = limited live rollout.</p>
+    </div>
+
+    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-5">
+      <h2 class="font-bold text-lg">6. Exam scenario</h2>
+      <p class="mt-2">A company upgrades its customer-support agent to a newer Claude model. General answers improve, but the new model occasionally sends incorrect refund tool arguments.</p>
+      <p class="font-semibold mt-3">What should the team do first?</p>
+      <details class="mt-3 bg-white p-4 rounded-lg">
+        <summary class="cursor-pointer font-semibold text-indigo-700">Reveal answer</summary>
+        <p class="mt-3 text-sm">Stop or roll back the risky rollout, investigate tool-call regressions using targeted evaluations, validate arguments and permissions server-side, and only redeploy after the candidate passes the tests.</p>
+        <p class="mt-2 text-green-700 font-semibold">Lesson: Better conversational quality does not guarantee safer tool execution.</p>
+      </details>
+    </div>
+  </main>
+
+  <footer class="text-center text-slate-500 p-5 text-sm">CCAO-F Study Notes • Page 65</footer>
+</body>
+</html>
