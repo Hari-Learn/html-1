@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Page 64 - Video Understanding</title>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <header class="bg-indigo-950 text-white p-6">
+    <p class="text-sm text-indigo-300">CLAUDE CCAO-F • PAGE 64</p>
+    <h1 class="text-2xl font-bold mt-2">Video Understanding & Temporal Reasoning</h1>
+    <p class="mt-2 text-indigo-200">How AI applications can reason about events across time.</p>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-5 space-y-5">
+    <div class="bg-white rounded-xl p-5 shadow">
+      <h2 class="text-xl font-bold">1. Why is video different from an image?</h2>
+      <p class="mt-2">An image shows one moment. A video shows many moments connected by time.</p>
+      <div class="grid grid-cols-3 gap-2 mt-4 text-center">
+        <div class="bg-blue-50 p-3 rounded-lg">
+          <div class="text-3xl">🚶</div>
+          <p class="font-bold mt-2">0 sec</p>
+          <p class="text-xs">Person enters</p>
+        </div>
+        <div class="bg-blue-50 p-3 rounded-lg">
+          <div class="text-3xl">📦</div>
+          <p class="font-bold mt-2">5 sec</p>
+          <p class="text-xs">Picks up box</p>
+        </div>
+        <div class="bg-blue-50 p-3 rounded-lg">
+          <div class="text-3xl">🚪</div>
+          <p class="font-bold mt-2">10 sec</p>
+          <p class="text-xs">Leaves room</p>
+        </div>
+      </div>
+      <p class="mt-3 text-sm text-slate-600">The relationship between these events matters. The order and timing help explain what happened.</p>
+    </div>
+
+    <div class="bg-white rounded-xl p-5 shadow">
+      <h2 class="text-xl font-bold">2. What is frame sampling?</h2>
+      <p class="mt-2">A video may contain thousands of frames. Sending every frame for analysis can be expensive and unnecessary.</p>
+      <p class="mt-3 font-semibold">Example: a 30-second video</p>
+      <div class="bg-slate-900 rounded-lg p-4 mt-3">
+        <div class="flex justify-between text-xs text-slate-300 mb-3">
+          <span>Original video</span><span>30 seconds</span>
+        </div>
+        <div class="h-3 bg-slate-600 rounded-full relative">
+          <div class="absolute left-0 top-0 h-3 w-full bg-indigo-500 rounded-full"></div>
+        </div>
+        <div class="grid grid-cols-6 gap-2 mt-4 text-center">
+          <div class="bg-indigo-100 text-indigo-900 rounded p-2 text-xs">0s</div>
+          <div class="bg-indigo-100 text-indigo-900 rounded p-2 text-xs">6s</div>
+          <div class="bg-indigo-100 text-indigo-900 rounded p-2 text-xs">12s</div>
+          <div class="bg-indigo-100 text-indigo-900 rounded p-2 text-xs">18s</div>
+          <div class="bg-indigo-100 text-indigo-900 rounded p-2 text-xs">24s</div>
+          <div class="bg-indigo-100 text-indigo-900 rounded p-2 text-xs">30s</div>
+        </div>
+        <p class="text-xs text-slate-300 mt-3">Illustrative sample timestamps</p>
+      </div>
+      <p class="mt-3">Instead of processing every frame, an application can select representative frames for analysis.</p>
+    </div>
+
+    <div class="bg-white rounded-xl p-5 shadow">
+      <h2 class="text-xl font-bold">3. The danger of sparse sampling</h2>
+      <p class="mt-2">Imagine a security video where a person drops a wallet for just half a second.</p>
+      <div class="grid grid-cols-2 gap-3 mt-4">
+        <div class="border border-red-200 bg-red-50 p-3 rounded-lg">
+          <p class="font-bold text-red-800">Sparse sampling</p>
+          <p class="text-sm mt-2">Samples at 0, 5, 10 and 15 seconds may miss the wallet falling.</p>
+        </div>
+        <div class="border border-green-200 bg-green-50 p-3 rounded-lg">
+          <p class="font-bold text-green-800">Targeted sampling</p>
+          <p class="text-sm mt-2">Samples more frequently around the suspected event.</p>
+        </div>
+      </div>
+      <p class="mt-3 text-sm">Sampling frequency should match the speed and importance of the events being detected.</p>
+    </div>
+
+    <div class="bg-white rounded-xl p-5 shadow">
+      <h2 class="text-xl font-bold">4. Temporal reasoning</h2>
+      <p class="mt-2">Temporal reasoning means understanding what happened before, during and after an event.</p>
+      <div class="space-y-3 mt-4">
+        <div class="flex gap-3 items-center">
+          <span class="bg-indigo-100 text-indigo-800 rounded-lg p-3 font-bold">1</span>
+          <p class="text-sm">A person approaches a door.</p>
+        </div>
+        <div class="flex gap-3 items-center">
+          <span class="bg-indigo-100 text-indigo-800 rounded-lg p-3 font-bold">2</span>
+          <p class="text-sm">The person opens the door.</p>
+        </div>
+        <div class="flex gap-3 items-center">
+          <span class="bg-indigo-100 text-indigo-800 rounded-lg p-3 font-bold">3</span>
+          <p class="text-sm">The person enters the room.</p>
+        </div>
+      </div>
+      <p class="mt-3 text-sm">A useful summary preserves the sequence instead of describing unrelated individual frames.</p>
+    </div>
+
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+      <h2 class="font-bold text-lg">5. Important Claude API distinction</h2>
+      <p class="mt-2 text-sm">Do not assume that a video file can always be sent directly as a single native video input to every Claude API model. Video workflows may require application-side frame extraction and supported image inputs. Check the current model and API documentation for supported formats.</p>
+    </div>
+
+    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-5">
+      <h2 class="font-bold text-lg">6. Exam scenario</h2>
+      <p class="mt-2">A retail company wants to identify when a customer slips on the floor in a 20-minute CCTV recording. Its current system samples one frame every 60 seconds and misses several incidents.</p>
+      <p class="font-semibold mt-3">What is the best improvement?</p>
+      <details class="mt-3 bg-white p-4 rounded-lg">
+        <summary class="cursor-pointer font-semibold text-indigo-700">Reveal answer</summary>
+        <p class="mt-3 text-sm">Use a more appropriate sampling strategy with higher temporal resolution, especially around candidate incidents. Preserve timestamps and analyze the event sequence.</p>
+        <p class="mt-2 text-green-700 font-semibold">Lesson: The sampling strategy must match the speed of the event.</p>
+      </details>
+    </div>
+  </main>
+
+  <footer class="text-center text-slate-500 p-5 text-sm">CCAO-F Study Notes • Page 64</footer>
+</body>
+</html>
