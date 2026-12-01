@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Page 68 - Tenant Isolation</title>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<header class="bg-indigo-950 text-white p-6">
+  <p class="text-sm text-indigo-300">CLAUDE CCAO-F • PAGE 68</p>
+  <h1 class="text-2xl font-bold mt-2">Multi-Tenant Isolation & Data Lifecycle</h1>
+  <p class="text-indigo-200 mt-2">Prevent one customer's information from leaking to another.</p>
+</header>
+
+<main class="max-w-4xl mx-auto p-5 space-y-5">
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">1. What is a tenant?</h2>
+    <p class="mt-2">Imagine one SaaS application serves 100 different companies. Each company is a tenant.</p>
+    <div class="grid grid-cols-2 gap-3 mt-4">
+      <div class="bg-blue-50 p-4 rounded-lg text-center">
+        <div class="text-3xl">🏢</div>
+        <p class="font-bold mt-2">Company A</p>
+        <p class="text-xs mt-1">Its own users and data</p>
+      </div>
+      <div class="bg-purple-50 p-4 rounded-lg text-center">
+        <div class="text-3xl">🏬</div>
+        <p class="font-bold mt-2">Company B</p>
+        <p class="text-xs mt-1">Its own users and data</p>
+      </div>
+    </div>
+    <p class="mt-3 text-sm">Both companies may use the same Claude-powered application, but their private information must remain separated.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">2. What is tenant isolation?</h2>
+    <p class="mt-2">Tenant isolation ensures that one customer cannot access another customer's data or actions.</p>
+    <div class="grid grid-cols-2 gap-3 mt-4">
+      <div class="border border-green-300 bg-green-50 rounded-lg p-3">
+        <p class="font-bold text-green-800">Correct</p>
+        <p class="text-sm mt-2">Company A can retrieve only Company A's records.</p>
+      </div>
+      <div class="border border-red-300 bg-red-50 rounded-lg p-3">
+        <p class="font-bold text-red-800">Incorrect</p>
+        <p class="text-sm mt-2">Company A changes an ID and retrieves Company B's records.</p>
+      </div>
+    </div>
+    <p class="mt-3 text-sm">Do not rely on Claude's prompt instructions alone to enforce tenant boundaries. Enforce them in the backend.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">3. The dangerous design</h2>
+    <div class="bg-slate-900 text-green-300 p-4 rounded-lg mt-3 text-sm">
+      User sends request:<br>
+      "Show me order 5002"<br><br>
+      Application calls:<br>
+      get_order(order_id = 5002)
+    </div>
+    <p class="mt-3 text-sm">The application checks only the order ID. It does not verify who owns that order.</p>
+    <div class="bg-red-50 border border-red-200 rounded-lg p-3 mt-3">
+      <p class="font-bold text-red-800">Security failure</p>
+      <p class="text-sm mt-1">A user may access another tenant's order by guessing or changing an identifier.</p>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">4. A safer design</h2>
+    <div class="bg-slate-900 text-green-300 p-4 rounded-lg mt-3 text-sm">
+      Authenticated user<br>
+      ↓<br>
+      Verify user identity<br>
+      ↓<br>
+      Derive tenant ID from trusted authentication context<br>
+      ↓<br>
+      Check order ownership and permissions<br>
+      ↓<br>
+      Return authorized order data
+    </div>
+    <p class="mt-3 text-sm">The backend should derive the tenant identity from trusted authentication context, not blindly accept a tenant ID supplied by the model or user.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">5. Data lifecycle: where does information go?</h2>
+    <p class="mt-2">A Claude application may process customer information in several places.</p>
+    <div class="space-y-2 mt-4 text-sm">
+      <div class="bg-blue-50 rounded-lg p-3"><b>1. Input</b><p>Customer sends a question or document.</p></div>
+      <div class="text-center">↓</div>
+      <div class="bg-blue-50 rounded-lg p-3"><b>2. Processing</b><p>Application sends relevant content to Claude and tools.</p></div>
+      <div class="text-center">↓</div>
+      <div class="bg-blue-50 rounded-lg p-3"><b>3. Storage</b><p>Application may store conversation history, logs or business records.</p></div>
+      <div class="text-center">↓</div>
+      <div class="bg-blue-50 rounded-lg p-3"><b>4. Retention and deletion</b><p>Data is retained or deleted according to defined policies and applicable requirements.</p></div>
+    </div>
+    <p class="mt-3 text-sm">Deleting a chat record does not necessarily delete copies in application logs, backups, analytics stores or external systems.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">6. Important design controls</h2>
+    <ul class="list-disc ml-5 mt-3 space-y-2 text-sm">
+      <li>Enforce tenant checks on every relevant backend operation.</li>
+      <li>Separate tenant data in databases, caches and vector stores.</li>
+      <li>Use tenant-aware access controls for retrieval and tool calls.</li>
+      <li>Avoid putting sensitive customer data into unnecessary logs.</li>
+      <li>Define retention, deletion and backup policies.</li>
+      <li>Test for cross-tenant access using adversarial test cases.</li>
+    </ul>
+  </div>
+
+  <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+    <h2 class="font-bold text-lg">7. Exam scenario</h2>
+    <p class="mt-2">A Claude-powered SaaS assistant serves multiple companies. A user from Company A asks for an invoice. The agent receives an invoice ID and calls a backend tool. A security test discovers that changing the invoice ID can expose Company B's invoice.</p>
+    <p class="font-semibold mt-3">What is the best fix?</p>
+    <details class="mt-3 bg-white p-4 rounded-lg">
+      <summary class="cursor-pointer font-semibold text-indigo-700">Reveal answer</summary>
+      <p class="mt-3 text-sm">Enforce tenant ownership and authorization in the backend for every invoice retrieval. Derive the tenant from authenticated identity rather than trusting the requested invoice ID or model-generated arguments.</p>
+      <p class="text-green-700 font-semibold mt-2">Lesson: The model can request an action; the backend must decide whether that action is authorized.</p>
+    </details>
+  </div>
+
+</main>
+<footer class="text-center text-slate-500 p-5 text-sm">CCAO-F Study Notes • Page 68</footer>
+</body>
+</html>
