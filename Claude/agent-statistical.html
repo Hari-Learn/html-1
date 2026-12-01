@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Page 67 - Evaluation Statistics</title>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<header class="bg-indigo-950 text-white p-6">
+  <p class="text-sm text-indigo-300">CLAUDE CCAO-F • PAGE 67</p>
+  <h1 class="text-2xl font-bold mt-2">Evaluation Confidence & Statistical Reliability</h1>
+  <p class="text-indigo-200 mt-2">Why a good score on a small test may be misleading.</p>
+</header>
+
+<main class="max-w-4xl mx-auto p-5 space-y-5">
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">1. The small-test problem</h2>
+    <p class="mt-2">Suppose you test a Claude customer-support agent with only 10 questions. It gets 9 correct.</p>
+    <div class="grid grid-cols-2 gap-3 mt-4">
+      <div class="bg-green-50 p-4 rounded-lg">
+        <p class="text-3xl font-bold text-green-700">90%</p>
+        <p class="text-sm mt-1">9 correct out of 10</p>
+      </div>
+      <div class="bg-blue-50 p-4 rounded-lg">
+        <p class="text-3xl font-bold text-blue-700">90%</p>
+        <p class="text-sm mt-1">900 correct out of 1,000</p>
+      </div>
+    </div>
+    <p class="mt-3 text-sm">Both have the same observed accuracy, but the second result is based on much more evidence.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">2. What is sample size?</h2>
+    <p class="mt-2">Sample size means how many examples you use to evaluate the system.</p>
+    <div class="space-y-3 mt-4">
+      <div>
+        <div class="flex justify-between text-sm"><b>10 test cases</b><span>Small sample</span></div>
+        <div class="bg-slate-200 rounded-full h-3 mt-1"><div class="bg-orange-500 rounded-full h-3 w-[10%]"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between text-sm"><b>100 test cases</b><span>Medium sample</span></div>
+        <div class="bg-slate-200 rounded-full h-3 mt-1"><div class="bg-blue-500 rounded-full h-3 w-[40%]"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between text-sm"><b>1,000 test cases</b><span>Larger sample</span></div>
+        <div class="bg-slate-200 rounded-full h-3 mt-1"><div class="bg-green-600 rounded-full h-3 w-full"></div></div>
+      </div>
+    </div>
+    <p class="text-xs text-slate-500 mt-2">Illustrative comparison only; these bars are not a statistical confidence calculation.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">3. What is a confidence interval?</h2>
+    <p class="mt-2">A confidence interval gives a range of plausible values for a population metric, based on a sample and statistical assumptions.</p>
+    <div class="bg-indigo-50 rounded-lg p-4 mt-3">
+      <p class="font-semibold">Illustrative example</p>
+      <p class="text-sm mt-2">Measured accuracy: 90%</p>
+      <p class="text-sm">Estimated 95% confidence interval: 82%–95%</p>
+      <div class="bg-white rounded-full h-4 mt-3 relative">
+        <div class="absolute left-[20%] right-[5%] h-4 bg-indigo-500 rounded-full"></div>
+        <div class="absolute left-[60%] top-[-4px] h-6 w-1 bg-indigo-950"></div>
+      </div>
+      <p class="text-xs text-slate-500 mt-2">Illustrative values, not a calculation from actual test data.</p>
+    </div>
+    <p class="mt-3 text-sm">A wider interval means more uncertainty. A larger, representative sample often narrows the interval.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">4. Why average accuracy is not enough</h2>
+    <p class="mt-2">A model can perform well overall but fail badly in one important category.</p>
+    <div class="overflow-x-auto mt-3">
+      <table class="w-full text-sm border">
+        <tr class="bg-slate-200"><th class="p-2 text-left">Category</th><th class="p-2">Accuracy</th></tr>
+        <tr class="border-t"><td class="p-2">General questions</td><td class="p-2 text-green-700">98%</td></tr>
+        <tr class="border-t"><td class="p-2">Order lookup</td><td class="p-2 text-green-700">95%</td></tr>
+        <tr class="border-t"><td class="p-2">Refund exceptions</td><td class="p-2 text-red-700">55%</td></tr>
+      </table>
+    </div>
+    <p class="mt-3 text-sm">Evaluate important subgroups separately. For a refund agent, failure on refund exceptions may matter more than its overall average.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">5. Statistical significance vs practical significance</h2>
+    <div class="space-y-3 mt-3 text-sm">
+      <div class="bg-blue-50 rounded-lg p-3">
+        <b>Statistical significance</b>
+        <p class="mt-1">Is the observed difference unlikely to be explained by random sampling variation under the chosen statistical test?</p>
+      </div>
+      <div class="bg-purple-50 rounded-lg p-3">
+        <b>Practical significance</b>
+        <p class="mt-1">Is the improvement large enough to matter in real business operations?</p>
+      </div>
+    </div>
+    <p class="mt-3 text-sm">A tiny improvement can be statistically detectable with a huge dataset but still have little business value.</p>
+  </div>
+
+  <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+    <h2 class="font-bold text-lg">6. Exam scenario</h2>
+    <p class="mt-2">A team claims its new Claude prompt is better because it scored 100% on five test questions, while the old prompt scored 90% on 100 questions.</p>
+    <p class="font-semibold mt-3">What should the evaluator do?</p>
+    <details class="mt-3 bg-white p-4 rounded-lg">
+      <summary class="cursor-pointer font-semibold text-indigo-700">Reveal answer</summary>
+      <p class="mt-3 text-sm">Do not declare the new prompt superior based on five examples. Evaluate both versions on the same sufficiently large, representative dataset, compare relevant metrics and assess uncertainty.</p>
+      <p class="text-green-700 font-semibold mt-2">Lesson: A perfect score on a tiny sample is weak evidence of general performance.</p>
+    </details>
+  </div>
+
+</main>
+<footer class="text-center text-slate-500 p-5 text-sm">CCAO-F Study Notes • Page 67</footer>
+</body>
+</html>
