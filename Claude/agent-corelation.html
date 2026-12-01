@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Page 66 - Request Correlation</title>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<header class="bg-indigo-950 text-white p-6">
+  <p class="text-sm text-indigo-300">CLAUDE CCAO-F • PAGE 66</p>
+  <h1 class="text-2xl font-bold mt-2">Request Correlation IDs & Distributed Tracing</h1>
+  <p class="text-indigo-200 mt-2">Follow one Claude request across multiple services.</p>
+</header>
+
+<main class="max-w-4xl mx-auto p-5 space-y-5">
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">1. The problem: Where did the request fail?</h2>
+    <p class="mt-2">Imagine a customer asks a Claude-powered support agent for a refund. The application calls several services.</p>
+    <div class="space-y-2 mt-4 text-center text-sm">
+      <div class="bg-blue-100 rounded-lg p-3 font-semibold">Customer request</div>
+      <div class="text-xl">↓</div>
+      <div class="bg-indigo-100 rounded-lg p-3 font-semibold">Claude Agent</div>
+      <div class="text-xl">↓</div>
+      <div class="grid grid-cols-3 gap-2">
+        <div class="bg-slate-100 rounded-lg p-3">Customer API</div>
+        <div class="bg-slate-100 rounded-lg p-3">Order API</div>
+        <div class="bg-slate-100 rounded-lg p-3">Refund API</div>
+      </div>
+    </div>
+    <p class="mt-3 text-sm text-slate-600">If the refund fails, checking each service separately can make debugging difficult.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">2. What is a correlation ID?</h2>
+    <p class="mt-2">A correlation ID is a unique identifier attached to a request so related log entries can be connected.</p>
+    <div class="bg-slate-900 text-green-300 p-4 rounded-lg mt-3 text-sm">
+      request_id: req-84721<br>
+      event: customer_request_received<br><br>
+      request_id: req-84721<br>
+      event: claude_tool_selected<br><br>
+      request_id: req-84721<br>
+      event: refund_api_timeout
+    </div>
+    <p class="mt-3 text-sm">All three events share the same ID. You can search logs for <b>req-84721</b> and follow the request.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">3. What is distributed tracing?</h2>
+    <p class="mt-2">Distributed tracing records the journey of a request through multiple services. Each operation is commonly represented as a span.</p>
+    <div class="mt-4 space-y-3">
+      <div class="border-l-4 border-indigo-500 pl-3 py-2">
+        <p class="font-bold">Span 1 — Agent receives request</p>
+        <p class="text-sm text-slate-500">Duration: 100 ms</p>
+      </div>
+      <div class="border-l-4 border-indigo-500 pl-3 py-2">
+        <p class="font-bold">Span 2 — Claude generates tool call</p>
+        <p class="text-sm text-slate-500">Duration: 900 ms</p>
+      </div>
+      <div class="border-l-4 border-red-500 pl-3 py-2">
+        <p class="font-bold">Span 3 — Refund service</p>
+        <p class="text-sm text-red-600">Duration: 5000 ms • Timeout</p>
+      </div>
+    </div>
+    <p class="mt-3 text-sm">A trace helps identify which operation caused the delay or failure.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">4. Correlation ID vs Trace ID vs Span ID</h2>
+    <div class="overflow-x-auto mt-3">
+      <table class="w-full text-sm border">
+        <tr class="bg-slate-200"><th class="p-2 text-left">Identifier</th><th class="p-2 text-left">Purpose</th></tr>
+        <tr class="border-t"><td class="p-2 font-semibold">Correlation ID</td><td class="p-2">Connect related application events.</td></tr>
+        <tr class="border-t"><td class="p-2 font-semibold">Trace ID</td><td class="p-2">Identify an entire distributed request journey.</td></tr>
+        <tr class="border-t"><td class="p-2 font-semibold">Span ID</td><td class="p-2">Identify one operation inside a trace.</td></tr>
+      </table>
+    </div>
+    <p class="text-sm mt-3">These concepts can overlap in implementations, but they are not automatically interchangeable.</p>
+  </div>
+
+  <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+    <h2 class="font-bold text-lg">5. Exam scenario</h2>
+    <p class="mt-2">A Claude agent sometimes takes 15 seconds to answer. Logs exist for the agent, order service and payment service, but engineers cannot connect the events belonging to the same customer request.</p>
+    <p class="font-semibold mt-3">What is the best improvement?</p>
+    <details class="mt-3 bg-white p-4 rounded-lg">
+      <summary class="cursor-pointer font-semibold text-indigo-700">Reveal answer</summary>
+      <p class="mt-3 text-sm">Introduce request correlation and distributed trace identifiers, propagate trace context across services, and record operation durations.</p>
+      <p class="text-green-700 font-semibold mt-2">Lesson: Logs tell you what happened. Traces help show where and in what sequence it happened.</p>
+    </details>
+  </div>
+
+</main>
+<footer class="text-center text-slate-500 p-5 text-sm">CCAO-F Study Notes • Page 66</footer>
+</body>
+</html>
