@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Page 69 - Idempotency</title>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<header class="bg-indigo-950 text-white p-6">
+  <p class="text-sm text-indigo-300">CLAUDE CCAO-F • PAGE 69</p>
+  <h1 class="text-2xl font-bold mt-2">Idempotency Keys & Duplicate Action Prevention</h1>
+  <p class="text-indigo-200 mt-2">How to prevent an agent from accidentally performing the same action twice.</p>
+</header>
+<main class="max-w-4xl mx-auto p-5 space-y-5">
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">1. The real-world problem</h2>
+    <p class="mt-2">Imagine Claude calls a refund tool. The payment system processes the refund, but the response gets lost because of a network timeout.</p>
+    <div class="space-y-2 mt-4 text-center text-sm">
+      <div class="bg-blue-50 rounded-lg p-3">Claude requests a ₹2,000 refund</div>
+      <div>↓</div>
+      <div class="bg-green-50 rounded-lg p-3">Payment service processes refund</div>
+      <div>↓</div>
+      <div class="bg-red-50 rounded-lg p-3">Network timeout — no response received</div>
+      <div>↓</div>
+      <div class="bg-orange-50 rounded-lg p-3">Agent retries the request</div>
+    </div>
+    <p class="mt-3 text-sm text-red-700 font-semibold">Danger: Without protection, the customer might receive two refunds.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">2. What is idempotency?</h2>
+    <p class="mt-2">An operation is idempotent when repeating the same operation has the same intended effect as performing it once.</p>
+    <div class="grid grid-cols-2 gap-3 mt-4">
+      <div class="bg-green-50 p-4 rounded-lg">
+        <p class="font-bold text-green-800">Idempotent</p>
+        <p class="text-sm mt-2">Set account status to ACTIVE.</p>
+        <p class="text-xs mt-2">Repeating it still leaves the account ACTIVE.</p>
+      </div>
+      <div class="bg-red-50 p-4 rounded-lg">
+        <p class="font-bold text-red-800">Not naturally idempotent</p>
+        <p class="text-sm mt-2">Add ₹500 to account balance.</p>
+        <p class="text-xs mt-2">Repeating it may add ₹500 again.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">3. What is an idempotency key?</h2>
+    <p class="mt-2">It is a unique key that identifies one logical action. The backend remembers the result associated with that key.</p>
+    <div class="bg-slate-900 text-green-300 p-4 rounded-lg mt-3 text-sm">
+      refund_request:<br>
+      amount = 2000<br>
+      order_id = ORD-123<br>
+      idempotency_key = refund-abc-789
+    </div>
+    <div class="space-y-3 mt-4 text-sm">
+      <div class="border rounded-lg p-3">
+        <b>First request</b>
+        <p class="mt-1">Key is new. Backend processes the refund and stores the result.</p>
+      </div>
+      <div class="border rounded-lg p-3">
+        <b>Retry with same key</b>
+        <p class="mt-1">Backend recognizes the request and returns the stored result instead of creating another refund.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">4. Important implementation rules</h2>
+    <ul class="list-disc ml-5 mt-3 space-y-2 text-sm">
+      <li>Generate a stable key for one logical business action.</li>
+      <li>Persist the key and operation status safely.</li>
+      <li>Use the same key when retrying that action.</li>
+      <li>Reject reuse of a key with conflicting request parameters.</li>
+      <li>Define how long keys and results remain available.</li>
+      <li>Handle concurrent requests using atomic backend operations.</li>
+    </ul>
+    <p class="mt-3 text-sm text-slate-600">A new key for every retry defeats the purpose. The key must represent the original action, not each network attempt.</p>
+  </div>
+
+  <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+    <h2 class="font-bold text-lg">5. Exam scenario</h2>
+    <p class="mt-2">A Claude agent calls a payment tool. The payment succeeds, but the response times out. The agent retries and accidentally charges the customer twice.</p>
+    <p class="font-semibold mt-3">What is the strongest prevention mechanism?</p>
+    <details class="mt-3 bg-white p-4 rounded-lg">
+      <summary class="cursor-pointer font-semibold text-indigo-700">Reveal answer</summary>
+      <p class="mt-3 text-sm">Implement backend idempotency using a stable key for the logical payment operation. The backend should return the original result when the same action is retried.</p>
+      <p class="text-green-700 font-semibold mt-2">Lesson: A timeout does not mean the action failed. Protect side-effecting operations against duplicate execution.</p>
+    </details>
+  </div>
+
+</main>
+<footer class="text-center text-slate-500 p-5 text-sm">CCAO-F Study Notes • Page 69</footer>
+</body>
+</html>
