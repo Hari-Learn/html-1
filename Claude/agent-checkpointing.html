@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Page 74 - Agent Checkpointing</title>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<header class="bg-indigo-950 text-white p-6">
+  <p class="text-sm text-indigo-300">CLAUDE CCAO-F • PAGE 74</p>
+  <h1 class="text-2xl font-bold mt-2">Agent Checkpointing & Crash Recovery</h1>
+  <p class="text-indigo-200 mt-2">How to resume a long-running agent workflow after failure.</p>
+</header>
+<main class="max-w-4xl mx-auto p-5 space-y-5">
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">1. The long-running workflow problem</h2>
+    <p class="mt-2">Imagine an agent processes a travel reimbursement request through several steps.</p>
+    <div class="space-y-2 mt-4 text-sm">
+      <div class="bg-blue-50 p-3 rounded-lg">1. Read employee request</div>
+      <div class="text-center">↓</div>
+      <div class="bg-blue-50 p-3 rounded-lg">2. Verify employee identity</div>
+      <div class="text-center">↓</div>
+      <div class="bg-blue-50 p-3 rounded-lg">3. Validate receipts</div>
+      <div class="text-center">↓</div>
+      <div class="bg-blue-50 p-3 rounded-lg">4. Request manager approval</div>
+      <div class="text-center">↓</div>
+      <div class="bg-green-50 p-3 rounded-lg">5. Process reimbursement</div>
+    </div>
+    <p class="mt-3 text-sm text-red-700">If the application crashes after step 4, should it restart everything from step 1? Not necessarily.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">2. What is checkpointing?</h2>
+    <p class="mt-2">Checkpointing means saving the workflow's important state at specific points so the application can recover later.</p>
+    <div class="grid grid-cols-2 gap-3 mt-4">
+      <div class="bg-green-50 p-4 rounded-lg">
+        <p class="font-bold text-green-800">Saved checkpoint</p>
+        <p class="text-sm mt-2">Identity verified</p>
+        <p class="text-sm">Receipts validated</p>
+        <p class="text-sm">Approval received</p>
+      </div>
+      <div class="bg-orange-50 p-4 rounded-lg">
+        <p class="font-bold text-orange-800">After crash</p>
+        <p class="text-sm mt-2">Load last checkpoint</p>
+        <p class="text-sm">Check completed actions</p>
+        <p class="text-sm">Continue safely</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">3. What should a checkpoint contain?</h2>
+    <ul class="list-disc ml-5 mt-3 space-y-2 text-sm">
+      <li>Workflow or task ID.</li>
+      <li>Current workflow step.</li>
+      <li>Validated input and relevant context.</li>
+      <li>Completed tool actions and their results.</li>
+      <li>Pending approvals or external dependencies.</li>
+      <li>Retry count, timestamps and status.</li>
+    </ul>
+    <p class="mt-3 text-sm text-slate-600">Avoid saving unnecessary sensitive data. Protect checkpoints with access controls and appropriate retention policies.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">4. Checkpointing is not the same as conversation history</h2>
+    <table class="w-full text-sm border mt-3">
+      <tr class="bg-slate-200"><th class="p-2 text-left">Conversation history</th><th class="p-2 text-left">Checkpoint</th></tr>
+      <tr class="border-t"><td class="p-2">Records messages.</td><td class="p-2">Records workflow progress.</td></tr>
+      <tr class="border-t"><td class="p-2">Helps understand dialogue.</td><td class="p-2">Helps resume execution.</td></tr>
+      <tr class="border-t"><td class="p-2">May contain user and assistant turns.</td><td class="p-2">Contains structured task state.</td></tr>
+    </table>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">5. Critical issue: Side effects during recovery</h2>
+    <p class="mt-2">Suppose the reimbursement was already processed, but the application crashed before saving the checkpoint.</p>
+    <div class="bg-red-50 border border-red-200 p-4 rounded-lg mt-3">
+      <p class="font-bold text-red-800">Danger</p>
+      <p class="text-sm mt-2">On restart, the agent might process the same reimbursement again.</p>
+    </div>
+    <p class="mt-3 text-sm">Use durable action records, idempotency keys and status reconciliation. A checkpoint alone cannot guarantee that an external side effect happened only once.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">6. Recovery workflow</h2>
+    <div class="space-y-2 text-sm text-center mt-3">
+      <div class="bg-indigo-50 rounded-lg p-3">Application restarts</div>
+      <div>↓</div>
+      <div class="bg-indigo-50 rounded-lg p-3">Load latest checkpoint</div>
+      <div>↓</div>
+      <div class="bg-indigo-50 rounded-lg p-3">Verify external action status</div>
+      <div>↓</div>
+      <div class="bg-indigo-50 rounded-lg p-3">Resume pending steps</div>
+      <div>↓</div>
+      <div class="bg-green-50 rounded-lg p-3">Complete workflow safely</div>
+    </div>
+  </div>
+
+  <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+    <h2 class="font-bold text-lg">7. Exam scenario</h2>
+    <p class="mt-2">A Claude agent processes insurance claims. It validates documents, obtains approval and initiates payment. The worker crashes after payment succeeds but before it records the final workflow status.</p>
+    <p class="font-semibold mt-3">What should the recovery system do?</p>
+    <details class="mt-3 bg-white p-4 rounded-lg">
+      <summary class="cursor-pointer font-semibold text-indigo-700">Reveal answer</summary>
+      <p class="mt-3 text-sm">Load the saved workflow state, query the payment system to verify whether payment already succeeded, and use an idempotent operation if a retry is necessary. Then persist the reconciled workflow status.</p>
+      <p class="text-green-700 font-semibold mt-2">Lesson: Recover from durable state and reconcile external side effects before repeating actions.</p>
+    </details>
+  </div>
+</main>
+<footer class="text-center text-slate-500 p-5 text-sm">CCAO-F Study Notes • Page 74</footer>
+</body>
+</html>
