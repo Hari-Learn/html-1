@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Page 72 - Circuit Breaker</title>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<header class="bg-indigo-950 text-white p-6">
+  <p class="text-sm text-indigo-300">CLAUDE CCAO-F • PAGE 72</p>
+  <h1 class="text-2xl font-bold mt-2">Circuit Breaker Pattern & Fault Isolation</h1>
+  <p class="text-indigo-200 mt-2">Prevent one failing service from bringing down your entire Claude agent.</p>
+</header>
+<main class="max-w-4xl mx-auto p-5 space-y-5">
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">1. Understand the problem</h2>
+    <p class="mt-2">Imagine a Claude customer-support agent depends on an external order service. That service becomes unavailable.</p>
+    <div class="space-y-2 text-center text-sm mt-4">
+      <div class="bg-indigo-50 rounded-lg p-3 font-semibold">Customer asks: Where is my order?</div>
+      <div>↓</div>
+      <div class="bg-blue-50 rounded-lg p-3">Claude agent calls order API</div>
+      <div>↓</div>
+      <div class="bg-red-100 rounded-lg p-3 text-red-800 font-semibold">Order API keeps timing out</div>
+      <div>↓</div>
+      <div class="bg-orange-50 rounded-lg p-3">Agent repeatedly retries</div>
+      <div>↓</div>
+      <div class="bg-red-100 rounded-lg p-3 text-red-800">System resources become exhausted</div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">2. What is a circuit breaker?</h2>
+    <p class="mt-2">A circuit breaker is a software pattern that temporarily stops calls to a failing service.</p>
+    <p class="mt-3 text-sm">Think of an electrical circuit breaker at home. When there is a dangerous electrical condition, it trips and stops the flow.</p>
+    <div class="grid grid-cols-3 gap-2 mt-4 text-center">
+      <div class="bg-green-50 p-3 rounded-lg">
+        <p class="font-bold text-green-800">CLOSED</p>
+        <p class="text-xs mt-2">Requests flow normally.</p>
+      </div>
+      <div class="bg-red-50 p-3 rounded-lg">
+        <p class="font-bold text-red-800">OPEN</p>
+        <p class="text-xs mt-2">Calls are blocked temporarily.</p>
+      </div>
+      <div class="bg-amber-50 p-3 rounded-lg">
+        <p class="font-bold text-amber-800">HALF-OPEN</p>
+        <p class="text-xs mt-2">Limited test calls are allowed.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">3. Understand the three states</h2>
+    <div class="space-y-4 mt-4 text-sm">
+      <div class="border-l-4 border-green-500 pl-3">
+        <b>State 1: CLOSED</b>
+        <p class="mt-1">The service is considered healthy. Requests are allowed. Failures are monitored.</p>
+      </div>
+      <div class="border-l-4 border-red-500 pl-3">
+        <b>State 2: OPEN</b>
+        <p class="mt-1">Failure threshold is reached. Calls are rejected immediately or handled through a fallback.</p>
+      </div>
+      <div class="border-l-4 border-amber-500 pl-3">
+        <b>State 3: HALF-OPEN</b>
+        <p class="mt-1">After a recovery interval, a limited number of test requests are allowed. Success may close the circuit; failure opens it again.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">4. Circuit breaker vs retry</h2>
+    <table class="w-full text-sm border mt-3">
+      <tr class="bg-slate-200"><th class="p-2 text-left">Retry</th><th class="p-2 text-left">Circuit breaker</th></tr>
+      <tr class="border-t"><td class="p-2">Attempts an operation again.</td><td class="p-2">Stops calls to a failing dependency.</td></tr>
+      <tr class="border-t"><td class="p-2">Useful for temporary errors.</td><td class="p-2">Useful for sustained failures.</td></tr>
+      <tr class="border-t"><td class="p-2">Usually bounded with backoff.</td><td class="p-2">Uses states and recovery checks.</td></tr>
+    </table>
+    <p class="mt-3 text-sm font-semibold text-indigo-800">Important: Repeatedly retrying an unhealthy service can make the outage worse.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">5. Applying this to Claude tools</h2>
+    <p class="mt-2">Suppose an agent has three tools:</p>
+    <div class="grid grid-cols-3 gap-2 mt-3 text-center text-sm">
+      <div class="bg-green-50 p-3 rounded-lg">Customer lookup</div>
+      <div class="bg-red-50 p-3 rounded-lg">Order lookup</div>
+      <div class="bg-green-50 p-3 rounded-lg">FAQ search</div>
+    </div>
+    <p class="mt-3 text-sm">If only the order service fails, isolate that dependency. The agent may still answer general policy questions using FAQ search, while explaining that order tracking is temporarily unavailable.</p>
+  </div>
+
+  <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+    <h2 class="font-bold text-lg">6. Exam scenario</h2>
+    <p class="mt-2">A Claude agent calls an inventory API. The API has been failing for several minutes. Every incoming request triggers multiple retries, increasing load and making recovery slower.</p>
+    <p class="font-semibold mt-3">What is the best architectural solution?</p>
+    <details class="mt-3 bg-white p-4 rounded-lg">
+      <summary class="cursor-pointer font-semibold text-indigo-700">Reveal answer</summary>
+      <p class="mt-3 text-sm">Use a circuit breaker with bounded retries, a recovery interval and half-open health checks. Provide a graceful fallback or communicate temporary unavailability.</p>
+      <p class="text-green-700 font-semibold mt-2">Lesson: Retry temporary failures; isolate persistent failures.</p>
+    </details>
+  </div>
+</main>
+<footer class="text-center text-slate-500 p-5 text-sm">CCAO-F Study Notes • Page 72</footer>
+</body>
+</html>
