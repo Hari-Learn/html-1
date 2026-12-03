@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Page 73 - Schema Evolution</title>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<header class="bg-indigo-950 text-white p-6">
+  <p class="text-sm text-indigo-300">CLAUDE CCAO-F • PAGE 73</p>
+  <h1 class="text-2xl font-bold mt-2">API Schema Evolution & Backward Compatibility</h1>
+  <p class="text-indigo-200 mt-2">How to change tool contracts without breaking Claude agents.</p>
+</header>
+<main class="max-w-4xl mx-auto p-5 space-y-5">
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">1. What is a schema?</h2>
+    <p class="mt-2">A schema defines the expected structure of data. For a Claude tool, it describes the tool's name, purpose and input fields.</p>
+    <div class="bg-slate-900 text-green-300 p-4 rounded-lg mt-3 text-sm">
+      Tool: lookup_order<br><br>
+      Required input:<br>
+      order_id: string<br><br>
+      Optional input:<br>
+      include_history: boolean
+    </div>
+    <p class="mt-3 text-sm">Claude uses the tool description and schema to construct a tool call. Your application validates the arguments before execution.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">2. What is schema evolution?</h2>
+    <p class="mt-2">Over time, your backend requirements change. You may need new fields or different validation rules.</p>
+    <div class="grid grid-cols-2 gap-3 mt-4">
+      <div class="bg-blue-50 rounded-lg p-3">
+        <b>Version 1</b>
+        <p class="text-sm mt-2">lookup_order(order_id)</p>
+      </div>
+      <div class="bg-indigo-50 rounded-lg p-3">
+        <b>Version 2</b>
+        <p class="text-sm mt-2">lookup_order(order_id, region)</p>
+      </div>
+    </div>
+    <p class="mt-3 text-sm">The challenge is ensuring existing callers continue to work while the schema changes.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">3. Backward-compatible vs breaking changes</h2>
+    <div class="space-y-3 mt-4 text-sm">
+      <div class="bg-green-50 border border-green-200 rounded-lg p-3">
+        <b class="text-green-800">Usually backward-compatible</b>
+        <ul class="list-disc ml-5 mt-2 space-y-1">
+          <li>Adding an optional field.</li>
+          <li>Adding a new independent endpoint.</li>
+          <li>Adding a response field when clients tolerate unknown fields.</li>
+        </ul>
+      </div>
+      <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+        <b class="text-red-800">Potentially breaking</b>
+        <ul class="list-disc ml-5 mt-2 space-y-1">
+          <li>Removing a required field.</li>
+          <li>Renaming an existing field.</li>
+          <li>Changing a field's data type.</li>
+          <li>Making an optional field mandatory.</li>
+          <li>Changing the meaning of an existing value.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-3 text-xs text-slate-500">Compatibility depends on how clients validate and consume the schema. Even adding a response field can break strict clients.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">4. Example: A dangerous tool update</h2>
+    <p class="mt-2 text-sm">Old schema:</p>
+    <div class="bg-slate-900 text-green-300 p-3 rounded-lg text-sm mt-2">
+      amount: number
+    </div>
+    <p class="mt-3 text-sm">New schema changes the amount into a string:</p>
+    <div class="bg-slate-900 text-red-300 p-3 rounded-lg text-sm mt-2">
+      amount: string
+    </div>
+    <p class="mt-3 text-sm">An older agent may still send a number. The backend may reject the request or interpret it incorrectly.</p>
+  </div>
+
+  <div class="bg-white rounded-xl p-5 shadow">
+    <h2 class="text-xl font-bold">5. Safe migration strategy</h2>
+    <ol class="list-decimal ml-5 mt-3 space-y-2 text-sm">
+      <li>Introduce the new field as optional when possible.</li>
+      <li>Update the tool description and validation rules.</li>
+      <li>Support old and new callers during the migration period.</li>
+      <li>Measure which clients still use the old schema.</li>
+      <li>Update clients and run regression tests.</li>
+      <li>Deprecate the old field only after migration is complete.</li>
+    </ol>
+  </div>
+
+  <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+    <h2 class="font-bold text-lg">6. Exam scenario</h2>
+    <p class="mt-2">A team changes the Claude tool schema by renaming <code>customer_id</code> to <code>account_id</code>. Older agents continue sending customer_id, and production tool calls start failing.</p>
+    <p class="font-semibold mt-3">What is the best migration approach?</p>
+    <details class="mt-3 bg-white p-4 rounded-lg">
+      <summary class="cursor-pointer font-semibold text-indigo-700">Reveal answer</summary>
+      <p class="mt-3 text-sm">Temporarily support both fields through a compatibility layer, update callers and tests, monitor old-field usage, and remove the old field only after migration.</p>
+      <p class="text-green-700 font-semibold mt-2">Lesson: Never assume every agent or client updates at the same time.</p>
+    </details>
+  </div>
+</main>
+<footer class="text-center text-slate-500 p-5 text-sm">CCAO-F Study Notes • Page 73</footer>
+</body>
+</html>
