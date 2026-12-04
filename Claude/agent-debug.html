@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 75 - Deterministic Replay</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <header class="bg-indigo-700 text-white p-6">
+    <h1 class="text-2xl font-bold">Page 75: Deterministic Replay</h1>
+    <p class="mt-2">Reproducing an agent failure to understand what happened</p>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-5 space-y-5">
+    <div class="bg-white rounded-xl p-5 shadow">
+      <h2 class="text-xl font-bold text-indigo-700">1. ELI10: What is replay?</h2>
+      <p class="mt-2">
+        Imagine a football match recording. Instead of guessing why a player
+        missed a goal, you watch the same play again.
+      </p>
+      <p class="mt-2">
+        Deterministic replay attempts to reproduce an agent's previous execution
+        using the recorded inputs, tool outputs, configuration, and state.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl p-5 shadow">
+      <h2 class="text-xl font-bold">2. What should be recorded?</h2>
+      <div class="grid md:grid-cols-2 gap-3 mt-3">
+        <div class="bg-indigo-50 p-3 rounded-lg">
+          <b>Input records</b>
+          <p>User prompt, conversation state, relevant context.</p>
+        </div>
+        <div class="bg-green-50 p-3 rounded-lg">
+          <b>Configuration</b>
+          <p>Model version, prompt version, tool schemas, settings.</p>
+        </div>
+        <div class="bg-amber-50 p-3 rounded-lg">
+          <b>Tool records</b>
+          <p>Tool calls, arguments, responses, errors, timestamps.</p>
+        </div>
+        <div class="bg-rose-50 p-3 rounded-lg">
+          <b>Agent state</b>
+          <p>Memory snapshot, workflow step, relevant intermediate state.</p>
+        </div>
+      </div>
+      <p class="mt-3 text-sm text-slate-600">
+        Protect recorded data: redact secrets and restrict access to sensitive
+        prompts, outputs, and tool responses.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl p-5 shadow">
+      <h2 class="text-xl font-bold">3. Why replay may not be identical</h2>
+      <ul class="list-disc pl-6 mt-2 space-y-2">
+        <li>Model outputs may vary between runs.</li>
+        <li>External systems may have changed.</li>
+        <li>Tool responses may depend on current database state.</li>
+        <li>Model versions or prompt templates may have changed.</li>
+        <li>Randomness and concurrent events may affect execution.</li>
+      </ul>
+      <p class="mt-3 bg-yellow-50 p-3 rounded-lg">
+        <b>Important:</b> Replay is not always exact reproduction. Capturing
+        original tool outputs and configuration improves fidelity.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl p-5 shadow">
+      <h2 class="text-xl font-bold">4. Replay modes</h2>
+      <div class="overflow-x-auto mt-3">
+        <table class="w-full border text-sm">
+          <tr class="bg-slate-200">
+            <th class="p-2 border">Mode</th>
+            <th class="p-2 border">What happens</th>
+            <th class="p-2 border">Use</th>
+          </tr>
+          <tr>
+            <td class="p-2 border">Recorded-response replay</td>
+            <td class="p-2 border">Reuse captured tool outputs</td>
+            <td class="p-2 border">Debug logic safely</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Live replay</td>
+            <td class="p-2 border">Call tools and external systems again</td>
+            <td class="p-2 border">Test current behavior</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Simulation</td>
+            <td class="p-2 border">Use mocked tools and synthetic data</td>
+            <td class="p-2 border">Regression tests</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl p-5 shadow">
+      <h2 class="text-xl font-bold text-indigo-700">5. Exam scenario</h2>
+      <p class="mt-2">
+        An agent unexpectedly calls the wrong tool in production. The team wants
+        to investigate without issuing real refunds or modifying customer data.
+      </p>
+      <details class="mt-3 bg-indigo-50 rounded-lg p-3">
+        <summary class="font-bold cursor-pointer">Reveal best answer</summary>
+        <p class="mt-2">
+          Use recorded-response replay or a simulation with mocked tools,
+          preserving the original inputs, model/prompt configuration, and tool
+          responses. Do not replay side-effecting tools against production.
+        </p>
+      </details>
+    </div>
+
+    <div class="bg-slate-800 text-white rounded-xl p-5">
+      <h2 class="font-bold text-lg">Quick Revision</h2>
+      <p class="mt-2">
+        Replay = reconstruct a past execution. Capture inputs, versions, state,
+        and tool responses. Use mocks or recorded responses to avoid real
+        side effects during debugging.
+      </p>
+    </div>
+  </main>
+
+  <footer class="text-center p-4 text-slate-500">
+    Claude CCAO-F Preparation | Page 75
+  </footer>
+</body>
+</html>
