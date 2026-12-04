@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 77 - Event Sourcing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <header class="bg-emerald-700 text-white p-6">
+    <h1 class="text-2xl font-bold">Page 77: Event Sourcing</h1>
+    <p class="mt-2">Building the current state from a history of events</p>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-5 space-y-5">
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold text-emerald-700">1. ELI10: A Bank Passbook</h2>
+      <p class="mt-2">
+        Imagine a bank passbook. It does not merely show your current balance.
+        It records deposits and withdrawals.
+      </p>
+      <div class="mt-3 bg-emerald-50 p-3 rounded-lg">
+        <p>Starting balance: ₹1,000</p>
+        <p>Event 1: Deposit ₹500</p>
+        <p>Event 2: Withdraw ₹200</p>
+        <p class="font-bold border-t mt-2 pt-2">Current balance: ₹1,300</p>
+      </div>
+      <p class="mt-3">
+        Event sourcing stores the sequence of changes. The current state can
+        be reconstructed by applying those events in order.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">2. Agent event history</h2>
+      <div class="space-y-2 mt-3">
+        <div class="border-l-4 border-blue-500 bg-blue-50 p-3">
+          <b>Event 1: RequestReceived</b>
+          <p>Customer asks for a refund.</p>
+        </div>
+        <div class="border-l-4 border-indigo-500 bg-indigo-50 p-3">
+          <b>Event 2: OrderVerified</b>
+          <p>Order details are verified through a backend tool.</p>
+        </div>
+        <div class="border-l-4 border-amber-500 bg-amber-50 p-3">
+          <b>Event 3: ApprovalRequested</b>
+          <p>Agent requests manager approval for an exception.</p>
+        </div>
+        <div class="border-l-4 border-green-500 bg-green-50 p-3">
+          <b>Event 4: RefundCompleted</b>
+          <p>Backend confirms refund completion.</p>
+        </div>
+      </div>
+      <p class="mt-3 text-sm text-slate-600">
+        Events should be recorded as facts. For example, "RefundCompleted"
+        should only be written after the backend confirms completion.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">3. Event sourcing vs ordinary logging</h2>
+      <div class="overflow-x-auto mt-3">
+        <table class="w-full border text-sm">
+          <tr class="bg-slate-200">
+            <th class="p-2 border">Ordinary logs</th>
+            <th class="p-2 border">Event sourcing</th>
+          </tr>
+          <tr>
+            <td class="p-2 border">Often used to troubleshoot</td>
+            <td class="p-2 border">Events represent state-changing facts</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">May not contain complete state history</td>
+            <td class="p-2 border">Designed to reconstruct state from events</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">May be loosely structured</td>
+            <td class="p-2 border">Typically uses structured event records</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Can be diagnostic</td>
+            <td class="p-2 border">Can be used as the authoritative event history</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">4. Benefits and trade-offs</h2>
+      <div class="grid md:grid-cols-2 gap-3 mt-3">
+        <div class="bg-green-50 p-3 rounded-lg">
+          <b class="text-green-700">Benefits</b>
+          <ul class="list-disc pl-5 mt-2">
+            <li>Understand how state changed</li>
+            <li>Support audits</li>
+            <li>Reconstruct historical state</li>
+            <li>Investigate unexpected agent actions</li>
+          </ul>
+        </div>
+        <div class="bg-red-50 p-3 rounded-lg">
+          <b class="text-red-700">Trade-offs</b>
+          <ul class="list-disc pl-5 mt-2">
+            <li>More storage and complexity</li>
+            <li>Event ordering matters</li>
+            <li>Replay can take time</li>
+            <li>Sensitive data requires protection</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold text-emerald-700">5. Exam scenario</h2>
+      <p class="mt-2">
+        A financial support agent changes a customer's account status.
+        Auditors need to know which events led to the current status and
+        reconstruct the account's earlier state.
+      </p>
+      <details class="mt-3 bg-emerald-50 rounded-lg p-3">
+        <summary class="font-bold cursor-pointer">Reveal best answer</summary>
+        <p class="mt-2">
+          Use a structured event-sourcing approach: persist ordered,
+          authoritative state-change events and reconstruct state by applying
+          them. Maintain access controls, data retention policies, and
+          integrity protections.
+        </p>
+      </details>
+    </div>
+
+    <div class="bg-slate-800 text-white rounded-xl p-5">
+      <h2 class="font-bold text-lg">Quick Revision</h2>
+      <p class="mt-2">
+        Event sourcing = save state changes as events, then derive current
+        state from the event sequence. Logs explain behavior; event streams
+        can rebuild state. Protect the event history.
+      </p>
+    </div>
+  </main>
+
+  <footer class="text-center p-4 text-slate-500">
+    Claude CCAO-F Preparation | Page 77
+  </footer>
+</body>
+</html>
