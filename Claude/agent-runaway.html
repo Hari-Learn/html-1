@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 83 - Agent Budget Controls</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <header class="bg-amber-700 text-white p-6">
+    <h1 class="text-2xl font-bold">Page 83: Agent Budget Controls</h1>
+    <p class="mt-2">Preventing an agent from spending unlimited tokens and money</p>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-5 space-y-5">
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold text-amber-700">1. ELI10: The pocket-money example</h2>
+      <p class="mt-2">
+        Your parents give you ₹500 for a school trip. You cannot spend
+        ₹5,000 just because you want to continue shopping.
+      </p>
+      <p class="mt-3 bg-amber-50 p-3 rounded-lg">
+        An agent budget is a spending limit for a workflow. When it reaches
+        the limit, the system must stop, reduce work, or request approval.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">2. What can consume the budget?</h2>
+      <div class="grid md:grid-cols-2 gap-3 mt-3">
+        <div class="bg-blue-50 p-3 rounded-lg">
+          <b>Input tokens</b>
+          <p>Long user messages, documents, and conversation history.</p>
+        </div>
+        <div class="bg-purple-50 p-3 rounded-lg">
+          <b>Output tokens</b>
+          <p>Long answers and repeated reasoning.</p>
+        </div>
+        <div class="bg-green-50 p-3 rounded-lg">
+          <b>Tool calls</b>
+          <p>External APIs and backend operations.</p>
+        </div>
+        <div class="bg-rose-50 p-3 rounded-lg">
+          <b>Repeated attempts</b>
+          <p>Retries, loops, and unnecessary model calls.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">3. Different budget controls</h2>
+      <div class="overflow-x-auto mt-3">
+        <table class="w-full border text-sm">
+          <tr class="bg-slate-200">
+            <th class="p-2 border">Control</th>
+            <th class="p-2 border">Purpose</th>
+          </tr>
+          <tr>
+            <td class="p-2 border">Token budget</td>
+            <td class="p-2 border">Limit total input/output tokens.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Maximum turns</td>
+            <td class="p-2 border">Prevent endless agent loops.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Tool-call limit</td>
+            <td class="p-2 border">Limit repeated or excessive tool usage.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Time budget</td>
+            <td class="p-2 border">Stop workflows that run too long.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Money budget</td>
+            <td class="p-2 border">Enforce a maximum estimated or actual cost.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Concurrency limit</td>
+            <td class="p-2 border">Prevent too many simultaneous executions.</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">4. Example: Budget enforcement</h2>
+      <p class="mt-2">Imagine one customer-support workflow has these illustrative limits:</p>
+      <div class="space-y-3 mt-3">
+        <div>
+          <div class="flex justify-between text-sm">
+            <b>Token budget</b><span>80,000 / 100,000</span>
+          </div>
+          <div class="bg-slate-200 h-3 rounded-full mt-1">
+            <div class="bg-blue-600 h-3 rounded-full" style="width:80%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm">
+            <b>Tool-call budget</b><span>8 / 10</span>
+          </div>
+          <div class="bg-slate-200 h-3 rounded-full mt-1">
+            <div class="bg-amber-500 h-3 rounded-full" style="width:80%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm">
+            <b>Time budget</b><span>45 / 60 seconds</span>
+          </div>
+          <div class="bg-slate-200 h-3 rounded-full mt-1">
+            <div class="bg-green-600 h-3 rounded-full" style="width:75%"></div>
+          </div>
+        </div>
+      </div>
+      <p class="mt-3 text-sm text-slate-500">
+        Illustrative values only. Production limits should be selected based
+        on workload, service-level objectives, and actual costs.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">5. What happens when the budget is reached?</h2>
+      <ul class="list-disc pl-6 mt-2 space-y-2">
+        <li>Stop additional non-essential model calls.</li>
+        <li>Do not start new optional tool operations.</li>
+        <li>Save the current workflow state if safe.</li>
+        <li>Return a clear partial result or ask for approval.</li>
+        <li>Escalate tasks that cannot safely finish within the budget.</li>
+      </ul>
+      <p class="mt-3 bg-red-50 p-3 rounded-lg">
+        Important: A budget limit should be enforced by the application or
+        orchestration layer, not merely requested in the prompt.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold text-amber-700">6. Exam scenario</h2>
+      <p class="mt-2">
+        A research agent keeps searching, calling tools, and summarizing the
+        same information. Its cost increases dramatically, and some runs
+        never finish. What is the strongest production solution?
+      </p>
+      <details class="mt-3 bg-amber-50 p-3 rounded-lg">
+        <summary class="font-bold cursor-pointer">Reveal best answer</summary>
+        <p class="mt-2">
+          Enforce application-level budgets for tokens, tool calls, time,
+          and total workflow cost. Add termination conditions, detect
+          repeated work, and return a safe partial result or request approval
+          when the budget is exhausted.
+        </p>
+      </details>
+    </div>
+
+    <div class="bg-slate-800 text-white rounded-xl p-5">
+      <h2 class="text-lg font-bold">Quick Revision</h2>
+      <p class="mt-2">
+        Budget controls = token limit + tool-call limit + time limit +
+        cost limit + termination rules. Enforce limits outside the model.
+        Never allow an agent to run indefinitely.
+      </p>
+    </div>
+  </main>
+
+  <footer class="text-center p-4 text-slate-500">
+    Claude CCAO-F Preparation | Page 83
+  </footer>
+</body>
+</html>
