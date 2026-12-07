@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 81 - Tool Output Pagination</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <header class="bg-indigo-700 text-white p-6">
+    <h1 class="text-2xl font-bold">Page 81: Tool Output Pagination</h1>
+    <p class="mt-2">Handling huge tool results without overwhelming the model</p>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-5 space-y-5">
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold text-indigo-700">1. ELI10: The library example</h2>
+      <p class="mt-2">
+        Imagine asking a librarian to show you every book in a library.
+        Instead of carrying 10,000 books to your table, the librarian gives
+        you 20 books at a time.
+      </p>
+      <p class="mt-3 bg-indigo-50 p-3 rounded-lg">
+        Pagination means retrieving a large result in smaller, manageable
+        pages.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">2. Why agents need pagination</h2>
+      <p class="mt-2">Imagine an order-search tool returns 50,000 records.</p>
+      <ul class="list-disc pl-6 mt-3 space-y-2">
+        <li>Large responses consume many tokens.</li>
+        <li>Important records may be buried in irrelevant data.</li>
+        <li>Context limits may cause truncation or failure.</li>
+        <li>Processing and transferring huge results increases latency.</li>
+        <li>More data can expose information the agent does not need.</li>
+      </ul>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">3. Offset vs cursor pagination</h2>
+      <div class="overflow-x-auto mt-3">
+        <table class="w-full border text-sm">
+          <tr class="bg-slate-200">
+            <th class="p-2 border">Method</th>
+            <th class="p-2 border">How it works</th>
+            <th class="p-2 border">Limitation</th>
+          </tr>
+          <tr>
+            <td class="p-2 border">Offset</td>
+            <td class="p-2 border">Skip first 100 records, return next 20.</td>
+            <td class="p-2 border">Changes in data can cause duplicates or missing records.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Cursor</td>
+            <td class="p-2 border">Continue from a returned position token.</td>
+            <td class="p-2 border">Cursor must be handled and retained correctly.</td>
+          </tr>
+        </table>
+      </div>
+      <p class="mt-3 text-sm text-slate-600">
+        Cursor pagination is often more reliable for large or frequently
+        changing datasets when the API supports it.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">4. Good agent design</h2>
+      <div class="space-y-2 mt-3">
+        <div class="bg-blue-50 p-3 rounded-lg">
+          <b>Step 1: Ask narrowly</b>
+          <p>Filter by customer ID, date, status, or relevant fields.</p>
+        </div>
+        <div class="bg-blue-50 p-3 rounded-lg">
+          <b>Step 2: Fetch a page</b>
+          <p>Return a bounded number of records and a continuation cursor.</p>
+        </div>
+        <div class="bg-blue-50 p-3 rounded-lg">
+          <b>Step 3: Inspect and continue</b>
+          <p>Fetch another page only if more information is needed.</p>
+        </div>
+        <div class="bg-green-50 p-3 rounded-lg">
+          <b>Step 4: Summarize</b>
+          <p>Give the model relevant fields and aggregate results instead of every raw record.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold text-indigo-700">5. Exam scenario</h2>
+      <p class="mt-2">
+        A Claude agent searches a transaction database. The tool returns
+        thousands of rows, causing high token usage and occasional context
+        overflow. What is the best solution?
+      </p>
+      <details class="mt-3 bg-indigo-50 p-3 rounded-lg">
+        <summary class="font-bold cursor-pointer">Reveal best answer</summary>
+        <p class="mt-2">
+          Apply server-side filtering, bounded cursor-based pagination,
+          selective field projection, and aggregation. Fetch more pages only
+          when needed rather than sending the entire dataset to Claude.
+        </p>
+      </details>
+    </div>
+
+    <div class="bg-slate-800 text-white rounded-xl p-5">
+      <h2 class="text-lg font-bold">Quick Revision</h2>
+      <p class="mt-2">
+        Pagination = small batches instead of huge results. Filter first,
+        limit fields, use cursors, and summarize. Never assume one page
+        represents the entire dataset.
+      </p>
+    </div>
+  </main>
+
+  <footer class="text-center p-4 text-slate-500">
+    Claude CCAO-F Preparation | Page 81
+  </footer>
+</body>
+</html>
