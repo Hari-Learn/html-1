@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude Evaluation</title>
+</head>
+<body class="bg-slate-100 text-gray-800 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <header class="bg-emerald-700 text-white p-5 rounded-lg">
+      <h1 class="text-2xl font-bold">Claude Rare Topic #3</h1>
+      <p>Evaluation & Production Monitoring</p>
+    </header>
+
+    <section class="mt-6">
+      <h2 class="text-xl font-bold text-emerald-700">1. What is Evaluation?</h2>
+      <p class="mt-2">Evaluation measures how well Claude performs a task using defined criteria.</p>
+      <div class="bg-emerald-50 p-4 rounded mt-3">
+        <b>ELI10:</b> Like a teacher checking whether a student's
+        answers are correct before giving marks.
+      </div>
+    </section>
+
+    <section class="mt-6">
+      <h2 class="text-xl font-bold">2. Important Evaluation Types</h2>
+      <ul class="list-disc ml-6 mt-2 space-y-2">
+        <li><b>Offline evaluation:</b> Test using a prepared dataset.</li>
+        <li><b>Online evaluation:</b> Monitor real-world performance.</li>
+        <li><b>Regression testing:</b> Check whether changes break existing behavior.</li>
+        <li><b>Human evaluation:</b> People judge quality and correctness.</li>
+      </ul>
+    </section>
+
+    <section class="mt-6">
+      <h2 class="text-xl font-bold text-emerald-700">3. Production Metrics</h2>
+      <div class="grid grid-cols-2 gap-3 mt-3">
+        <div class="bg-slate-100 p-3 rounded">
+          <b>Latency</b>
+          <p class="text-sm">How long the response takes.</p>
+        </div>
+        <div class="bg-slate-100 p-3 rounded">
+          <b>Cost</b>
+          <p class="text-sm">Tokens and API expenses.</p>
+        </div>
+        <div class="bg-slate-100 p-3 rounded">
+          <b>Quality</b>
+          <p class="text-sm">Accuracy and usefulness.</p>
+        </div>
+        <div class="bg-slate-100 p-3 rounded">
+          <b>Error Rate</b>
+          <p class="text-sm">How often requests fail.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="mt-6 bg-yellow-50 border-l-4 border-yellow-500 p-4">
+      <h2 class="font-bold">Exam Scenario</h2>
+      A new prompt improves one task but causes failures in another.
+      <p class="mt-2"><b>Best approach:</b> Run regression evaluations before deployment.</p>
+    </div>
+
+    <footer class="text-center text-gray-500 mt-6">
+      CCAO-F | Claude Foundations
+    </footer>
+  </div>
+</body>
+</html>
