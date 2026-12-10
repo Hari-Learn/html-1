@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>Claude Agent State</title>
+</head>
+<body class="bg-slate-100 p-6 text-gray-800">
+<div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+<header class="bg-emerald-700 text-white p-5 rounded-lg">
+<h1 class="text-2xl font-bold">Claude Rare Topic #9</h1>
+<p>Agent State, Memory & Recovery</p>
+</header>
+<section class="mt-6">
+<h2 class="text-xl font-bold text-emerald-700">1. What is Agent State?</h2>
+<p class="mt-2">Agent state stores information about the current task, completed steps, pending actions and results.</p>
+<div class="bg-emerald-50 p-4 rounded mt-3">
+<b>ELI10:</b> A bookmark remembers the page where you stopped reading a book.
+</div>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-lg">2. State vs Memory</h2>
+<div class="grid grid-cols-2 gap-3 mt-3">
+<div class="bg-slate-100 p-3 rounded">
+<b>State</b>
+<p class="text-sm mt-2">What is happening now?</p>
+<p class="text-sm">Example: Test 4 is running.</p>
+</div>
+<div class="bg-slate-100 p-3 rounded">
+<b>Memory</b>
+<p class="text-sm mt-2">What was learned earlier?</p>
+<p class="text-sm">Example: Login uses email.</p>
+</div>
+</div>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-emerald-700">3. Recovery Strategies</h2>
+<ul class="list-disc ml-6 mt-2 space-y-2">
+<li>Save checkpoints.</li>
+<li>Retry transient errors.</li>
+<li>Restore the last valid state.</li>
+<li>Verify results after recovery.</li>
+<li>Escalate unresolved failures.</li>
+</ul>
+</section>
+<div class="mt-6 bg-yellow-50 border-l-4 border-yellow-500 p-4">
+<b>Exam Scenario:</b> An agent crashes after completing 7 of 10 tasks. Best approach: resume from a validated checkpoint rather than restart blindly.
+</div>
+<footer class="text-center text-gray-500 mt-6">CCAO-F | Claude Foundations</footer>
+</div>
+</body>
+</html>
