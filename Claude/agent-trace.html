@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>Claude Observability</title>
+</head>
+<body class="bg-slate-100 p-6 text-gray-800">
+<div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+<header class="bg-cyan-700 text-white p-5 rounded-lg">
+<h1 class="text-2xl font-bold">Claude Rare Topic #11</h1>
+<p>Observability & Agent Tracing</p>
+</header>
+<section class="mt-6">
+<h2 class="text-xl font-bold text-cyan-700">1. What is Observability?</h2>
+<p class="mt-2">Observability helps developers understand an agent's internal execution through logs, metrics and traces.</p>
+<div class="bg-cyan-50 p-4 rounded mt-3">
+<b>ELI10:</b> A CCTV camera helps a security guard understand what happened in a building.
+</div>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-lg">2. Three Pillars</h2>
+<div class="grid grid-cols-3 gap-2 mt-3">
+<div class="bg-slate-100 p-3 rounded">
+<b>Logs</b>
+<p class="text-sm mt-2">Events and messages.</p>
+</div>
+<div class="bg-slate-100 p-3 rounded">
+<b>Metrics</b>
+<p class="text-sm mt-2">Numbers like latency and errors.</p>
+</div>
+<div class="bg-slate-100 p-3 rounded">
+<b>Traces</b>
+<p class="text-sm mt-2">Journey of one request.</p>
+</div>
+</div>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-cyan-700">3. Agent Trace Example</h2>
+<div class="bg-slate-100 p-4 rounded mt-2">
+User Request → Claude → Tool Call → Tool Result → Claude Response
+<p class="mt-2">A trace helps locate which step caused a failure or delay.</p>
+</div>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-lg">4. Important Metrics</h2>
+<ul class="list-disc ml-6 mt-2 space-y-1">
+<li>Token consumption.</li>
+<li>Tool-call success rate.</li>
+<li>Response latency.</li>
+<li>Agent task completion rate.</li>
+</ul>
+</section>
+<div class="mt-6 bg-yellow-50 border-l-4 border-yellow-500 p-4">
+<b>Exam Trap:</b> Logs show events, metrics show numerical measurements, and traces show the end-to-end request flow.
+</div>
+<footer class="text-center text-gray-500 mt-6">CCAO-F | Claude Foundations</footer>
+</div>
+</body>
+</html>
