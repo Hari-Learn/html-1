@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>Claude Agent Stop Conditions</title>
+</head>
+<body class="bg-slate-100 p-6 text-gray-800">
+<div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+<header class="bg-orange-700 text-white p-5 rounded-lg">
+<h1 class="text-2xl font-bold">Claude Rare Topic #12</h1>
+<p>Stop Conditions & Loop Prevention</p>
+</header>
+<section class="mt-6">
+<h2 class="text-xl font-bold text-orange-700">1. What is a Stop Condition?</h2>
+<p class="mt-2">A stop condition defines when an AI agent must end its execution.</p>
+<div class="bg-orange-50 p-4 rounded mt-3">
+<b>ELI10:</b> A washing machine stops when the washing cycle is complete. It does not run forever.
+</div>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-lg">2. Common Stop Conditions</h2>
+<ul class="list-disc ml-6 mt-2 space-y-2">
+<li>Goal successfully completed.</li>
+<li>Maximum iteration count reached.</li>
+<li>Token or cost budget exhausted.</li>
+<li>Tool execution failure.</li>
+<li>Human approval required.</li>
+</ul>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-orange-700">3. Infinite Loop Example</h2>
+<div class="bg-slate-100 p-4 rounded mt-2">
+Agent searches for data → No result → Searches again → No result → Searches again.
+<p class="mt-2"><b>Problem:</b> Wastes time and tokens.</p>
+</div>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-lg">4. Loop Prevention</h2>
+<ul class="list-disc ml-6 mt-2 space-y-1">
+<li>Set maximum retries.</li>
+<li>Use execution timeouts.</li>
+<li>Track repeated tool calls.</li>
+<li>Define clear completion criteria.</li>
+<li>Escalate unresolved tasks.</li>
+</ul>
+</section>
+<div class="mt-6 bg-yellow-50 border-l-4 border-yellow-500 p-4">
+<b>Exam Scenario:</b> An agent repeatedly calls the same tool without progress. Best action: enforce iteration limits and stop or escalate.
+</div>
+<footer class="text-center text-gray-500 mt-6">CCAO-F | Claude Foundations</footer>
+</div>
+</body>
+</html>
