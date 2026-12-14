@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude - Context Compaction</title>
+</head>
+<body class="bg-slate-100 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h1 class="text-2xl font-bold text-teal-700">Context Compaction & Long-Running Agents</h1>
+    <p class="mt-3 text-gray-600">Advanced Claude Concept | Page 21</p>
+
+    <h2 class="text-xl font-semibold mt-6">1. What is Context Compaction?</h2>
+    <p class="mt-2">Context compaction reduces a large conversation or task history into a smaller summary that preserves important information.</p>
+    <div class="bg-teal-50 p-4 rounded mt-3">
+      <p><b>ELI10:</b> Instead of carrying an entire notebook, you carry a short summary of the important lessons.</p>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">2. Why do agents need it?</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Long tasks create large histories.</li>
+      <li>Context windows have limits.</li>
+      <li>Old details may no longer be relevant.</li>
+      <li>Agents need to continue tasks across many steps.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-6">3. What should a summary preserve?</h2>
+    <div class="grid grid-cols-2 gap-3 mt-3">
+      <div class="bg-green-50 p-3 rounded">
+        <b>Keep</b>
+        <ul class="list-disc ml-5 text-sm mt-2">
+          <li>Current goal</li>
+          <li>Important decisions</li>
+          <li>Completed steps</li>
+          <li>Pending tasks</li>
+          <li>Critical constraints</li>
+        </ul>
+      </div>
+      <div class="bg-red-50 p-3 rounded">
+        <b>Reduce</b>
+        <ul class="list-disc ml-5 text-sm mt-2">
+          <li>Repeated messages</li>
+          <li>Irrelevant details</li>
+          <li>Old temporary outputs</li>
+          <li>Unnecessary history</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">4. Example</h2>
+    <p class="mt-2">An agent is debugging an application for 100 steps.</p>
+    <div class="bg-slate-100 p-4 rounded mt-3">
+      <p><b>Before:</b> Full logs, every tool output, all messages.</p>
+      <p class="mt-2"><b>After:</b> "Login bug remains. API response is valid. Failed test is password reset. Next step: inspect reset-token validation."</p>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">5. Risks</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Important facts may be lost.</li>
+      <li>Summary may introduce incorrect details.</li>
+      <li>Security constraints might be omitted.</li>
+    </ul>
+
+    <div class="bg-amber-100 p-4 rounded mt-6">
+      <h2 class="font-bold">Exam Trap</h2>
+      <p>Compaction is not simply deleting old messages. It must preserve task-critical information and constraints.</p>
+    </div>
+  </div>
+</body>
+</html>
