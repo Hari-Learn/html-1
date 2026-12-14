@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude - Prompt Versioning</title>
+</head>
+<body class="bg-slate-100 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h1 class="text-2xl font-bold text-blue-700">Prompt Versioning & A/B Testing</h1>
+    <p class="mt-3 text-gray-600">Advanced Claude Concept | Page 19</p>
+
+    <h2 class="text-xl font-semibold mt-6">1. What is Prompt Versioning?</h2>
+    <p class="mt-2">Prompt versioning means saving different versions of a prompt so you can track changes and compare performance.</p>
+    <div class="bg-blue-50 p-4 rounded mt-3">
+      <p><b>ELI10:</b> Like saving document versions: Resume_v1, Resume_v2, Resume_v3.</p>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">2. Why is it useful?</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Track prompt changes.</li>
+      <li>Roll back to a previous working prompt.</li>
+      <li>Identify which prompt performs better.</li>
+      <li>Maintain consistency in production.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-6">3. What is A/B Testing?</h2>
+    <p class="mt-2">A/B testing compares two prompt versions using the same test cases and evaluation criteria.</p>
+    <div class="grid grid-cols-2 gap-3 mt-4">
+      <div class="bg-indigo-50 p-4 rounded">
+        <h3 class="font-bold">Prompt A</h3>
+        <p class="text-sm">"Summarize this complaint."</p>
+      </div>
+      <div class="bg-green-50 p-4 rounded">
+        <h3 class="font-bold">Prompt B</h3>
+        <p class="text-sm">"Summarize in 3 bullet points with the main issue."</p>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">4. Practical Workflow</h2>
+    <ol class="list-decimal ml-6 mt-2 space-y-1">
+      <li>Create Prompt A and Prompt B.</li>
+      <li>Use the same input dataset.</li>
+      <li>Evaluate accuracy, consistency, and latency.</li>
+      <li>Choose the better-performing version.</li>
+      <li>Deploy and monitor it.</li>
+    </ol>
+
+    <div class="bg-amber-100 p-4 rounded mt-6">
+      <h2 class="font-bold">Exam Trap</h2>
+      <p>Do not compare prompts using different datasets. Keep the evaluation conditions consistent.</p>
+    </div>
+  </div>
+</body>
+</html>
