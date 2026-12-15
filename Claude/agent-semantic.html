@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude - Semantic Caching</title>
+</head>
+<body class="bg-slate-100 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h1 class="text-2xl font-bold text-blue-700">Semantic Caching</h1>
+    <p class="text-gray-500 mt-2">Advanced Claude Concept | Page 22</p>
+
+    <h2 class="text-xl font-semibold mt-6">1. What is Semantic Caching?</h2>
+    <p class="mt-2">Semantic caching stores previous answers and reuses them when a new question has a sufficiently similar meaning.</p>
+    <div class="bg-blue-50 p-4 rounded mt-3">
+      <b>ELI10:</b> Imagine someone asks "What is AI?" and later another person asks "Explain artificial intelligence." The system may reuse the earlier answer.
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">2. Normal Cache vs Semantic Cache</h2>
+    <div class="grid grid-cols-2 gap-3 mt-3">
+      <div class="bg-slate-100 p-4 rounded">
+        <b>Normal Cache</b>
+        <p class="text-sm mt-2">Matches an exact key or request.</p>
+        <p class="text-sm mt-2">"Hello" ≠ "Hi"</p>
+      </div>
+      <div class="bg-green-50 p-4 rounded">
+        <b>Semantic Cache</b>
+        <p class="text-sm mt-2">Matches meaning using similarity.</p>
+        <p class="text-sm mt-2">"Hello" ≈ "Hi"</p>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">3. How it works</h2>
+    <ol class="list-decimal ml-6 mt-2 space-y-2">
+      <li>User sends a question.</li>
+      <li>System converts it into a semantic representation.</li>
+      <li>Cache searches for a sufficiently similar previous request.</li>
+      <li>If a safe match exists, reuse the stored response.</li>
+      <li>Otherwise, call Claude and optionally store the answer.</li>
+    </ol>
+
+    <h2 class="text-xl font-semibold mt-6">4. Benefits</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Reduces repeated model calls.</li>
+      <li>Can reduce latency and cost.</li>
+      <li>Useful for repeated FAQs.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-6">5. Risks</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Similar questions may require different answers.</li>
+      <li>Old information may become outdated.</li>
+      <li>User-specific answers must not leak across users.</li>
+    </ul>
+
+    <div class="bg-amber-100 p-4 rounded mt-6">
+      <b>Exam Trap</b>
+      <p class="mt-1">Semantic similarity does not guarantee identical intent. Validate cache matches and use suitable expiration rules.</p>
+    </div>
+  </div>
+</body>
+</html>
