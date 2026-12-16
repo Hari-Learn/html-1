@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude - Backpressure</title>
+</head>
+<body class="bg-slate-100 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h1 class="text-2xl font-bold text-teal-700">Rate Control & Backpressure</h1>
+    <p class="text-gray-500 mt-2">Advanced Claude Concept | Page 27</p>
+
+    <h2 class="text-xl font-semibold mt-6">1. What is Backpressure?</h2>
+    <p class="mt-2">Backpressure is a technique used to slow down incoming work when a system cannot process requests quickly enough.</p>
+    <div class="bg-teal-50 p-4 rounded mt-3">
+      <b>ELI10:</b> Imagine a small restaurant kitchen. If 100 orders arrive together, the kitchen cannot cook everything immediately. It controls how many orders enter at once.
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">2. Why is it important for Claude applications?</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Prevents excessive API requests.</li>
+      <li>Reduces overload on downstream tools.</li>
+      <li>Protects application stability.</li>
+      <li>Helps manage latency and resource usage.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-6">3. Practical Example</h2>
+    <div class="bg-slate-100 p-4 rounded mt-3">
+      <p class="font-semibold">An application receives 1,000 customer requests.</p>
+      <div class="space-y-2 mt-3">
+        <div class="bg-blue-100 p-3 rounded">Incoming requests: 1,000</div>
+        <div class="bg-yellow-100 p-3 rounded">Queue: Hold requests safely</div>
+        <div class="bg-green-100 p-3 rounded">Workers: Process a controlled number</div>
+        <div class="bg-purple-100 p-3 rounded">Results: Return responses to users</div>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">4. Common Techniques</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li><b>Queue:</b> Hold requests until workers are available.</li>
+      <li><b>Concurrency limit:</b> Restrict simultaneous requests.</li>
+      <li><b>Rate limit:</b> Restrict requests within a time period.</li>
+      <li><b>Load shedding:</b> Reject or discard lower-priority work during overload.</li>
+      <li><b>Retry:</b> Retry eligible temporary failures with controlled delays.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-6">5. Backpressure vs Rate Limiting</h2>
+    <p class="mt-2">Rate limiting sets a maximum request rate. Backpressure communicates or applies downstream capacity constraints to control the flow of work.</p>
+
+    <div class="bg-amber-100 p-4 rounded mt-6">
+      <b>Exam Trap</b>
+      <p class="mt-1">Unlimited retries can increase overload. Use bounded retries, exponential backoff, queues and concurrency controls.</p>
+    </div>
+  </div>
+</body>
+</html>
