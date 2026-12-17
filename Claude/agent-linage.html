@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude - Audit Trails</title>
+</head>
+<body class="bg-slate-100 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h1 class="text-2xl font-bold text-teal-700">Data Lineage & Audit Trails</h1>
+    <p class="text-gray-500 mt-2">Advanced Claude Concept | Page 30</p>
+
+    <h2 class="text-xl font-semibold mt-6">1. What is Data Lineage?</h2>
+    <p class="mt-2">Data lineage tracks where data came from, how it changed and how it was used.</p>
+    <div class="bg-teal-50 p-4 rounded mt-3">
+      <b>ELI10:</b> Like tracking the journey of a parcel: where it started, which locations it visited and where it was delivered.
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">2. What is an Audit Trail?</h2>
+    <p class="mt-2">An audit trail is a record of important activities performed by users, applications and AI agents.</p>
+
+    <h2 class="text-xl font-semibold mt-6">3. Example: AI Refund Agent</h2>
+    <div class="space-y-2 mt-3">
+      <div class="bg-blue-100 p-3 rounded">1. Customer submits refund request</div>
+      <div class="bg-green-100 p-3 rounded">2. Agent retrieves order information</div>
+      <div class="bg-yellow-100 p-3 rounded">3. Agent checks refund policy</div>
+      <div class="bg-purple-100 p-3 rounded">4. Manager approves refund</div>
+      <div class="bg-slate-200 p-3 rounded">5. Refund system processes payment</div>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">4. What should be recorded?</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Request or correlation ID.</li>
+      <li>Timestamp and action performed.</li>
+      <li>Tool or service invoked.</li>
+      <li>Approval and authorization details.</li>
+      <li>Relevant source references.</li>
+      <li>Success or failure status.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-6">5. Why is it important?</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Investigate failures.</li>
+      <li>Understand how a decision was made.</li>
+      <li>Support compliance and accountability.</li>
+      <li>Identify unauthorized actions.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-6">6. Protect Audit Data</h2>
+    <p class="mt-2">Avoid storing passwords, API keys and unnecessary personal information in logs. Restrict access and define retention periods.</p>
+
+    <div class="bg-amber-100 p-4 rounded mt-6">
+      <b>Exam Trap</b>
+      <p class="mt-1">An audit trail records what happened; it does not automatically prove that the action was correct or authorized.</p>
+    </div>
+  </div>
+</body>
+</html>
