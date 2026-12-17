@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude - Webhooks</title>
+</head>
+<body class="bg-slate-100 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h1 class="text-2xl font-bold text-blue-700">Webhooks & Event-Driven Architecture</h1>
+    <p class="text-gray-500 mt-2">Advanced Claude Concept | Page 28</p>
+
+    <h2 class="text-xl font-semibold mt-6">1. What is a Webhook?</h2>
+    <p class="mt-2">A webhook is an automatic notification sent by one system to another when a particular event happens.</p>
+    <div class="bg-blue-50 p-4 rounded mt-3">
+      <b>ELI10:</b> Instead of repeatedly asking whether your food is ready, the restaurant sends you a message when it is ready.
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">2. Polling vs Webhook</h2>
+    <div class="grid grid-cols-2 gap-3 mt-3">
+      <div class="bg-yellow-50 p-4 rounded">
+        <b>Polling</b>
+        <p class="text-sm mt-2">Your application repeatedly asks: "Is the task complete?"</p>
+      </div>
+      <div class="bg-green-50 p-4 rounded">
+        <b>Webhook</b>
+        <p class="text-sm mt-2">The other system notifies your application when the event occurs.</p>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">3. Example: Background AI Processing</h2>
+    <div class="space-y-2 mt-3">
+      <div class="bg-blue-100 p-3 rounded text-center">Application submits a batch job</div>
+      <div class="bg-purple-100 p-3 rounded text-center">Claude processes the job</div>
+      <div class="bg-yellow-100 p-3 rounded text-center">Processing completes</div>
+      <div class="bg-green-100 p-3 rounded text-center">Webhook notifies your application</div>
+      <div class="bg-slate-200 p-3 rounded text-center">Application retrieves results</div>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">4. Security Considerations</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Verify webhook signatures.</li>
+      <li>Use HTTPS.</li>
+      <li>Reject unauthorized requests.</li>
+      <li>Handle duplicate events safely.</li>
+      <li>Record event IDs for tracking.</li>
+    </ul>
+
+    <div class="bg-amber-100 p-4 rounded mt-6">
+      <b>Exam Trap</b>
+      <p class="mt-1">A webhook is a notification mechanism, not proof that an event should be trusted. Verify its authenticity and handle duplicate deliveries.</p>
+    </div>
+  </div>
+</body>
+</html>
