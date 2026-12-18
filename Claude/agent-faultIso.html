@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude - Circuit Breakers</title>
+</head>
+<body class="bg-slate-100 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h1 class="text-2xl font-bold text-purple-700">Circuit Breakers & Fault Isolation</h1>
+    <p class="text-gray-500 mt-2">Advanced Claude Concept | Page 32</p>
+
+    <h2 class="text-xl font-semibold mt-6">1. What is a Circuit Breaker?</h2>
+    <p class="mt-2">A circuit breaker is a reliability pattern that temporarily stops calls to a failing service to prevent further failures.</p>
+    <div class="bg-purple-50 p-4 rounded mt-3">
+      <b>ELI10:</b> Like an electrical safety switch. When there is a problem, it stops the flow to prevent more damage.
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">2. Three Circuit Breaker States</h2>
+    <div class="space-y-3 mt-3">
+      <div class="bg-green-100 p-3 rounded">
+        <b>Closed</b>
+        <p class="text-sm">Requests are allowed normally.</p>
+      </div>
+      <div class="bg-red-100 p-3 rounded">
+        <b>Open</b>
+        <p class="text-sm">Requests are blocked temporarily because the service is failing.</p>
+      </div>
+      <div class="bg-yellow-100 p-3 rounded">
+        <b>Half-Open</b>
+        <p class="text-sm">A limited test request checks whether the service has recovered.</p>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">3. Practical Claude Application</h2>
+    <p class="mt-2">Imagine a Claude application calling an external customer database.</p>
+    <div class="bg-slate-100 p-4 rounded mt-3">
+      <p>Repeated database timeouts occur.</p>
+      <p class="mt-2 font-semibold">Circuit breaker opens.</p>
+      <p class="mt-2">New calls are temporarily blocked. The application returns a safe message or uses an approved fallback.</p>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">4. Why use Fault Isolation?</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Prevent one failing service from affecting everything.</li>
+      <li>Protect downstream systems.</li>
+      <li>Reduce repeated failed requests.</li>
+      <li>Improve application availability.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-6">5. Circuit Breaker vs Retry</h2>
+    <p class="mt-2">Retry attempts a failed operation again. A circuit breaker stops calls when failures become frequent.</p>
+
+    <div class="bg-amber-100 p-4 rounded mt-6">
+      <b>Exam Trap</b>
+      <p class="mt-1">Do not retry continuously when a service is unhealthy. Use bounded retries and circuit breakers together.</p>
+    </div>
+  </div>
+</body>
+</html>
