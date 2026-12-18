@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude - Agent Governance</title>
+</head>
+<body class="bg-slate-100 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h1 class="text-2xl font-bold text-teal-700">Agent Governance & Policy-as-Code</h1>
+    <p class="text-gray-500 mt-2">Advanced Claude Concept | Page 33</p>
+
+    <h2 class="text-xl font-semibold mt-6">1. What is AI Governance?</h2>
+    <p class="mt-2">AI governance defines the rules, responsibilities and controls for developing and operating AI systems safely.</p>
+    <div class="bg-teal-50 p-4 rounded mt-3">
+      <b>ELI10:</b> Like school rules. Students, teachers and staff know what they can and cannot do.
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">2. What is Policy-as-Code?</h2>
+    <p class="mt-2">Policy-as-Code means expressing organizational rules in machine-readable form so software can enforce them consistently.</p>
+
+    <div class="bg-slate-100 p-4 rounded mt-3">
+      <b>Example: Refund policy</b>
+      <pre class="text-sm mt-2 overflow-x-auto">IF refund_amount > 5000
+THEN require_manager_approval
+ELSE check_standard_policy</pre>
+      <p class="text-sm mt-2">The application checks this rule before executing the refund.</p>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">3. Important Governance Areas</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Identity and access management.</li>
+      <li>Data privacy and protection.</li>
+      <li>Human approval requirements.</li>
+      <li>Audit trails and accountability.</li>
+      <li>Risk assessment and monitoring.</li>
+      <li>Model and prompt change management.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-6">4. Governance vs Guardrails</h2>
+    <div class="grid grid-cols-2 gap-3 mt-3">
+      <div class="bg-blue-50 p-4 rounded">
+        <b>Governance</b>
+        <p class="text-sm mt-2">Defines organizational rules, responsibilities and oversight.</p>
+      </div>
+      <div class="bg-green-50 p-4 rounded">
+        <b>Guardrails</b>
+        <p class="text-sm mt-2">Controls model behaviour and application actions during execution.</p>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">5. Practical Scenario</h2>
+    <p class="mt-2">A company allows an AI agent to read employee records but prohibits it from changing salary information without authorized approval.</p>
+    <p class="mt-2">Governance defines the rule. Application authorization checks enforce it. Audit logs record the activity.</p>
+
+    <div class="bg-amber-100 p-4 rounded mt-6">
+      <b>Exam Trap</b>
+      <p class="mt-1">A system prompt saying "Never change salary data" is not sufficient security. Enforce access restrictions in the application and underlying systems.</p>
+    </div>
+  </div>
+</body>
+</html>
