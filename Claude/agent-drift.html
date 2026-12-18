@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude - Agent Drift</title>
+</head>
+<body class="bg-slate-100 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h1 class="text-2xl font-bold text-blue-700">AI Agent Drift & Behaviour Monitoring</h1>
+    <p class="text-gray-500 mt-2">Advanced Claude Concept | Page 31</p>
+
+    <h2 class="text-xl font-semibold mt-6">1. What is AI Drift?</h2>
+    <p class="mt-2">Drift occurs when an AI system's inputs, operating environment or behaviour changes over time, reducing its effectiveness.</p>
+    <div class="bg-blue-50 p-4 rounded mt-3">
+      <b>ELI10:</b> A student who scored 90 marks last year may score only 60 this year because the syllabus or exam pattern has changed.
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">2. Types of Drift</h2>
+    <div class="space-y-3 mt-3">
+      <div class="bg-green-50 p-3 rounded">
+        <b>Data Drift</b>
+        <p class="text-sm">Input data changes. Example: Customer complaints increasingly contain new terminology.</p>
+      </div>
+      <div class="bg-yellow-50 p-3 rounded">
+        <b>Concept Drift</b>
+        <p class="text-sm">The relationship between inputs and correct outcomes changes. Example: Business refund policies change.</p>
+      </div>
+      <div class="bg-purple-50 p-3 rounded">
+        <b>Behaviour Drift</b>
+        <p class="text-sm">The agent's observed behaviour changes, perhaps due to prompt, model or tool changes.</p>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">3. How to Detect Drift?</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Monitor accuracy and evaluation scores.</li>
+      <li>Track incorrect tool calls.</li>
+      <li>Measure refusal and escalation rates.</li>
+      <li>Compare current performance with baseline results.</li>
+      <li>Review user feedback.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-6">4. How to Handle Drift?</h2>
+    <ol class="list-decimal ml-6 mt-2 space-y-1">
+      <li>Identify what changed.</li>
+      <li>Collect representative test data.</li>
+      <li>Re-evaluate prompts and workflows.</li>
+      <li>Update knowledge sources or policies.</li>
+      <li>Deploy changes gradually and monitor.</li>
+    </ol>
+
+    <div class="bg-amber-100 p-4 rounded mt-6">
+      <b>Exam Trap</b>
+      <p class="mt-1">A model that performed well during initial testing may degrade in production. Continuous evaluation is necessary.</p>
+    </div>
+  </div>
+</body>
+</html>
