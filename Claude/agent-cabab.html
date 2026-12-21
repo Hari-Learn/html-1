@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude - Tool Discovery</title>
+</head>
+<body class="bg-slate-100 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h1 class="text-2xl font-bold text-purple-700">Capability Discovery & Tool Selection</h1>
+    <p class="text-gray-500 mt-2">Advanced Claude Concept | Page 35</p>
+
+    <h2 class="text-xl font-semibold mt-6">1. What is Capability Discovery?</h2>
+    <p class="mt-2">Capability discovery means identifying which tools, services or functions are available before deciding how to complete a task.</p>
+    <div class="bg-purple-50 p-4 rounded mt-3">
+      <b>ELI10:</b> Before cooking, you check which ingredients and kitchen equipment are available.
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">2. Example</h2>
+    <p class="mt-2">A customer asks an AI agent to check an order and arrange a refund.</p>
+    <div class="space-y-2 mt-3">
+      <div class="bg-blue-100 p-3 rounded">User asks: "Check my order and refund it."</div>
+      <div class="bg-yellow-100 p-3 rounded">Agent identifies available tools.</div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-green-100 p-3 rounded text-center">
+          <b>get_order()</b>
+          <p class="text-sm">Read order details</p>
+        </div>
+        <div class="bg-purple-100 p-3 rounded text-center">
+          <b>check_refund()</b>
+          <p class="text-sm">Check eligibility</p>
+        </div>
+      </div>
+      <div class="bg-orange-100 p-3 rounded">Agent checks authorization and refund rules.</div>
+      <div class="bg-slate-200 p-3 rounded">Approved action is executed if permitted.</div>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">3. How does tool selection work?</h2>
+    <ol class="list-decimal ml-6 mt-2 space-y-1">
+      <li>Understand the user's goal.</li>
+      <li>Identify available tools.</li>
+      <li>Check tool descriptions and input requirements.</li>
+      <li>Select the appropriate tool.</li>
+      <li>Validate arguments.</li>
+      <li>Execute and inspect the result.</li>
+    </ol>
+
+    <h2 class="text-xl font-semibold mt-6">4. What is Capability Mismatch?</h2>
+    <p class="mt-2">Capability mismatch occurs when an agent attempts an operation that the available tools cannot support.</p>
+    <div class="bg-red-50 p-4 rounded mt-3">
+      <b>Example:</b> The agent has a tool to read customer records but no authorized tool to modify them. It must not pretend that the update succeeded.
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">5. Best Practices</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Use the minimum required tools.</li>
+      <li>Validate tool inputs.</li>
+      <li>Check permissions before execution.</li>
+      <li>Handle missing tools gracefully.</li>
+      <li>Verify important results.</li>
+    </ul>
+
+    <div class="bg-amber-100 p-4 rounded mt-6">
+      <b>Exam Trap</b>
+      <p class="mt-1">A tool being available does not mean every user is authorized to use it. Availability and permission are different.</p>
+    </div>
+  </div>
+</body>
+</html>
