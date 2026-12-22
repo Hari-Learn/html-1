@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>Claude Tool Failure Handling</title>
+</head>
+<body class="bg-slate-100 p-6 text-gray-800">
+<div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+<header class="bg-red-700 text-white p-5 rounded-lg">
+<h1 class="text-2xl font-bold">Claude Rare Topic #13</h1>
+<p>Tool Failure Handling & Retries</p>
+</header>
+<section class="mt-6">
+<h2 class="text-xl font-bold text-red-700">1. What is Failure Handling?</h2>
+<p class="mt-2">It is the process of detecting tool errors and deciding how an agent should recover.</p>
+<div class="bg-red-50 p-4 rounded mt-3">
+<b>ELI10:</b> If a school bus breaks down, the driver arranges another bus instead of stopping the entire school trip.
+</div>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-lg">2. Common Tool Failures</h2>
+<ul class="list-disc ml-6 mt-2 space-y-2">
+<li>Network timeout.</li>
+<li>Invalid tool input.</li>
+<li>API rate limit exceeded.</li>
+<li>Authentication failure.</li>
+<li>External server unavailable.</li>
+</ul>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-red-700">3. Retry Strategies</h2>
+<div class="bg-slate-100 p-4 rounded mt-2">
+<b>Exponential Backoff:</b><br>
+Retry after 1 sec → 2 sec → 4 sec → 8 sec.
+<p class="mt-2">Random jitter adds a small random delay to avoid many clients retrying together.</p>
+</div>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-lg">4. Recovery Best Practices</h2>
+<ul class="list-disc ml-6 mt-2 space-y-1">
+<li>Retry transient errors only.</li>
+<li>Set retry limits.</li>
+<li>Respect retry-after headers.</li>
+<li>Use fallback tools when appropriate.</li>
+<li>Escalate persistent failures.</li>
+</ul>
+</section>
+<div class="mt-6 bg-yellow-50 border-l-4 border-yellow-500 p-4">
+<b>Exam Trap:</b> Do not retry invalid credentials repeatedly. Fix the authentication issue first.
+</div>
+<footer class="text-center text-gray-500 mt-6">CCAO-F | Claude Foundations</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 79 - Action Boundary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <header class="bg-blue-700 text-white p-6">
+    <h1 class="text-2xl font-bold">Page 79: Stochastic-to-Deterministic Boundary</h1>
+    <p class="mt-2">How an AI suggestion becomes a safe real-world action</p>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-5 space-y-5">
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold text-blue-700">1. ELI10: The school monitor</h2>
+      <p class="mt-2">
+        An AI assistant suggests that a student may leave school early.
+        The school monitor checks the permission slip before allowing the
+        student to leave.
+      </p>
+      <p class="mt-3 bg-blue-50 p-3 rounded-lg">
+        AI suggestion is not the same as authorization.
+        A deterministic system verifies the rules before executing the action.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">2. Four important stages</h2>
+      <div class="space-y-3 mt-3">
+        <div class="bg-indigo-50 border-l-4 border-indigo-500 p-3 rounded">
+          <b>1. Proposer — AI agent</b>
+          <p>Suggests a tool call or business action.</p>
+          <p class="text-sm text-slate-600">Example: "Refund order 123."</p>
+        </div>
+        <div class="text-center text-slate-400 font-bold">↓</div>
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-3 rounded">
+          <b>2. Verifier — Backend checks</b>
+          <p>Checks identity, authorization, policy, input validity, and current state.</p>
+        </div>
+        <div class="text-center text-slate-400 font-bold">↓</div>
+        <div class="bg-green-50 border-l-4 border-green-500 p-3 rounded">
+          <b>3. Commit — Execute</b>
+          <p>Performs the action only when required checks pass.</p>
+        </div>
+        <div class="text-center text-slate-400 font-bold">↓</div>
+        <div class="bg-rose-50 border-l-4 border-rose-500 p-3 rounded">
+          <b>4. Reject or report</b>
+          <p>Rejects unsafe requests or returns a verified result.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">3. Why this boundary matters</h2>
+      <ul class="list-disc pl-6 mt-2 space-y-2">
+        <li>Model outputs can be uncertain or incorrect.</li>
+        <li>Tool arguments can be malformed or incomplete.</li>
+        <li>Users may not have permission for the requested action.</li>
+        <li>Business policies can change.</li>
+        <li>External systems may have updated state.</li>
+      </ul>
+      <p class="mt-3 bg-yellow-50 p-3 rounded-lg">
+        Never allow a model's text alone to establish permission for a
+        high-impact operation.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">4. Example: Refund agent</h2>
+      <div class="overflow-x-auto mt-3">
+        <table class="w-full border text-sm">
+          <tr class="bg-slate-200">
+            <th class="p-2 border">Layer</th>
+            <th class="p-2 border">Responsibility</th>
+          </tr>
+          <tr>
+            <td class="p-2 border">Claude</td>
+            <td class="p-2 border">Understand request and propose refund tool call.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Backend validator</td>
+            <td class="p-2 border">Verify customer, order, amount, and refund eligibility.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Authorization service</td>
+            <td class="p-2 border">Confirm caller's permissions.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Refund service</td>
+            <td class="p-2 border">Execute approved refund safely.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Result</td>
+            <td class="p-2 border">Return confirmed status to the agent.</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold text-blue-700">5. Exam scenario</h2>
+      <p class="mt-2">
+        An agent confidently says a refund is allowed and calls the refund
+        tool. The system must prevent unauthorized refunds even if the
+        model is wrong.
+      </p>
+      <details class="mt-3 bg-blue-50 p-3 rounded-lg">
+        <summary class="font-bold cursor-pointer">Reveal best answer</summary>
+        <p class="mt-2">
+          Enforce validation and authorization in the backend before committing
+          the refund. Treat the agent's tool call as a proposal, not proof
+          that the action is allowed.
+        </p>
+      </details>
+    </div>
+
+    <div class="bg-slate-800 text-white rounded-xl p-5">
+      <h2 class="text-lg font-bold">Quick Revision</h2>
+      <p class="mt-2">
+        AI proposes → backend verifies → system commits or rejects.
+        Model reasoning is probabilistic; critical business rules should be
+        enforced deterministically.
+      </p>
+    </div>
+  </main>
+
+  <footer class="text-center p-4 text-slate-500">
+    Claude CCAO-F Preparation | Page 79
+  </footer>
+</body>
+</html>

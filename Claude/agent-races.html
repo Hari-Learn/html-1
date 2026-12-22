@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 78 - Shared-State Race Conditions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <header class="bg-purple-700 text-white p-6">
+    <h1 class="text-2xl font-bold">Page 78: Shared-State Race Conditions</h1>
+    <p class="mt-2">When multiple agents change the same data at the same time</p>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-5 space-y-5">
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold text-purple-700">1. ELI10: Two people editing one notebook</h2>
+      <p class="mt-2">
+        Two people read a notebook page showing a bank balance of ₹1,000.
+        Person A adds ₹200. Person B subtracts ₹100.
+      </p>
+      <p class="mt-2">
+        If both write their result without coordination, one update may
+        overwrite the other.
+      </p>
+      <div class="mt-3 bg-purple-50 p-3 rounded-lg">
+        <p>Expected final balance: ₹1,100</p>
+        <p>Possible incorrect result: ₹900 or ₹1,200</p>
+        <p class="font-bold mt-2">This is a race condition.</p>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">2. Agent example</h2>
+      <p class="mt-2">Two agents operate on the same customer account.</p>
+      <div class="grid md:grid-cols-2 gap-3 mt-3">
+        <div class="bg-blue-50 p-3 rounded-lg">
+          <b>Agent A</b>
+          <p>Updates address information.</p>
+        </div>
+        <div class="bg-amber-50 p-3 rounded-lg">
+          <b>Agent B</b>
+          <p>Updates account status.</p>
+        </div>
+      </div>
+      <p class="mt-3">
+        If each agent saves an entire stale customer record, one update may
+        erase the other's changes.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">3. Common protections</h2>
+      <div class="overflow-x-auto mt-3">
+        <table class="w-full border text-sm">
+          <tr class="bg-slate-200">
+            <th class="p-2 border">Technique</th>
+            <th class="p-2 border">Simple meaning</th>
+          </tr>
+          <tr>
+            <td class="p-2 border">Optimistic locking</td>
+            <td class="p-2 border">Save only if record version is unchanged.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Pessimistic locking</td>
+            <td class="p-2 border">Lock the record while editing.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Atomic updates</td>
+            <td class="p-2 border">Make a change as one indivisible operation.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Single writer</td>
+            <td class="p-2 border">Only one worker modifies a given state at a time.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Conflict resolution</td>
+            <td class="p-2 border">Detect conflicts and decide how to reconcile them.</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">4. When parallel agents are appropriate</h2>
+      <ul class="list-disc pl-6 mt-2 space-y-2">
+        <li>Independent tasks can safely run at the same time.</li>
+        <li>Each agent writes to a separate resource.</li>
+        <li>Shared updates have transaction or locking protection.</li>
+        <li>There is a clear conflict policy.</li>
+      </ul>
+      <p class="mt-3 bg-yellow-50 p-3 rounded-lg">
+        Parallel execution can reduce latency, but unsafe shared writes can
+        reduce reliability.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold text-purple-700">5. Exam scenario</h2>
+      <p class="mt-2">
+        Two agents concurrently update the same order record. Occasionally,
+        one agent's changes disappear. What is the strongest fix?
+      </p>
+      <details class="mt-3 bg-purple-50 p-3 rounded-lg">
+        <summary class="font-bold cursor-pointer">Reveal best answer</summary>
+        <p class="mt-2">
+          Use concurrency control such as optimistic version checks,
+          transactional updates, or a single-writer queue. Detect conflicts
+          rather than allowing silent overwrites.
+        </p>
+      </details>
+    </div>
+
+    <div class="bg-slate-800 text-white rounded-xl p-5">
+      <h2 class="text-lg font-bold">Quick Revision</h2>
+      <p class="mt-2">
+        Race condition = timing affects correctness. Protect shared state using locks, transactions, atomic updates, versioning, or single-writer
+        architecture.
+      </p>
+    </div>
+  </main>
+
+  <footer class="text-center p-4 text-slate-500">
+    Claude CCAO-F Preparation | Page 78
+  </footer>
+</body>
+</html>

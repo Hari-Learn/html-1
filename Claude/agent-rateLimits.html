@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>Claude Batch Processing</title>
+</head>
+<body class="bg-slate-100 p-6 text-gray-800">
+<div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+<header class="bg-purple-700 text-white p-5 rounded-lg">
+<h1 class="text-2xl font-bold">Claude Rare Topic #6</h1>
+<p>Batch Processing & Rate Limits</p>
+</header>
+<section class="mt-6">
+<h2 class="text-xl font-bold text-purple-700">1. What is Batch Processing?</h2>
+<p class="mt-2">Batch processing allows multiple independent requests to be submitted together for asynchronous processing.</p>
+<div class="bg-purple-50 p-4 rounded mt-3">
+<b>ELI10:</b> Instead of sending 1,000 students to the teacher one by one, collect all their answer sheets and process them in batches.
+</div>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-lg">2. When to Use It?</h2>
+<ul class="list-disc ml-6 mt-2 space-y-2">
+<li>Large-scale document classification.</li>
+<li>Sentiment analysis across thousands of reviews.</li>
+<li>Bulk data extraction.</li>
+<li>Tasks that do not require immediate responses.</li>
+</ul>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-lg text-purple-700">3. What are Rate Limits?</h2>
+<p class="mt-2">Rate limits restrict how many requests or tokens can be processed within a given period.</p>
+<div class="bg-slate-100 p-4 rounded mt-3">
+<b>Example:</b> A road allows only 100 vehicles per minute. Sending more vehicles creates congestion.
+</div>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-lg">4. Handling Rate Limit Errors</h2>
+<ul class="list-disc ml-6 mt-2 space-y-2">
+<li>Use exponential backoff.</li>
+<li>Add random jitter to retries.</li>
+<li>Respect retry-after instructions.</li>
+<li>Limit concurrent requests.</li>
+<li>Monitor token and request usage.</li>
+</ul>
+</section>
+<div class="mt-6 bg-yellow-50 border-l-4 border-yellow-500 p-4">
+<b>Exam Trap:</b>
+Batch processing is useful for non-urgent bulk workloads. For interactive chat requiring immediate responses, use normal synchronous requests.
+</div>
+<footer class="text-center text-gray-500 mt-6">CCAO-F | Claude Foundations</footer>
+</div>
+</body>
+</html>

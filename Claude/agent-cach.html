@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude Prompt Caching</title>
+</head>
+<body class="bg-slate-100 text-slate-800 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <header class="bg-indigo-700 text-white p-5 rounded-lg">
+      <h1 class="text-2xl font-bold">Claude Rare Topic #1</h1>
+      <p>Prompt Caching & Context Management</p>
+    </header>
+
+    <div class="mt-6">
+      <h2 class="text-xl font-bold text-indigo-700">1. What is Prompt Caching?</h2>
+      <p class="mt-2">Prompt caching allows Claude to reuse previously processed prompt prefixes instead of processing them from scratch.</p>
+      <div class="bg-indigo-50 p-4 rounded mt-3">
+        <b>ELI10 Analogy:</b>
+        Imagine reading the same textbook every day.
+        Instead of reading it again, you remember the important pages.
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <h2 class="text-xl font-bold">2. Why Use It?</h2>
+      <ul class="list-disc ml-6 mt-2 space-y-1">
+        <li>Reduces repeated processing.</li>
+        <li>Can reduce input costs.</li>
+        <li>Can improve response latency.</li>
+        <li>Useful for long documents and repeated system prompts.</li>
+      </ul>
+    </div>
+
+    <div class="mt-6">
+      <h2 class="text-xl font-bold text-indigo-700">3. Context Window</h2>
+      <p class="mt-2">The context window is the amount of information Claude can consider during a request.</p>
+      <div class="bg-yellow-50 p-4 rounded mt-3">
+        <b>Analogy:</b> A school desk. If too many books are placed on it,
+        some books must be removed to make room.
+      </div>
+    </div>
+
+    <div class="mt-6 border-l-4 border-green-500 bg-green-50 p-4">
+      <h2 class="font-bold">Exam Tip</h2>
+      Prompt caching is about reusing repeated input.
+      Context management is about keeping relevant information available.
+    </div>
+
+    <footer class="text-center text-gray-500 mt-6">
+      CCAO-F | Claude Foundations
+    </footer>
+  </div>
+</body>
+</html>

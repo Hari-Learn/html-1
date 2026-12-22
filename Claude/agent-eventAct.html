@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 80 - Always-On Agents</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <header class="bg-teal-700 text-white p-6">
+    <h1 class="text-2xl font-bold">Page 80: Always-On Agents</h1>
+    <p class="mt-2">Agents that wake up when something happens</p>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-5 space-y-5">
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold text-teal-700">1. ELI10: A security guard</h2>
+      <p class="mt-2">
+        A normal chatbot waits for you to ask a question.
+        An always-on agent behaves more like a security guard:
+      </p>
+      <ul class="list-disc pl-6 mt-2 space-y-1">
+        <li>It wakes up when an alarm arrives.</li>
+        <li>It checks the event.</li>
+        <li>It decides what action is needed.</li>
+        <li>It may wait for another event or a scheduled time.</li>
+      </ul>
+      <p class="mt-3 bg-teal-50 p-3 rounded-lg">
+        Always-on does not mean continuously generating tokens.
+        The agent can remain idle and wake up through event triggers.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">2. Five core building blocks</h2>
+      <div class="grid md:grid-cols-2 gap-3 mt-3">
+        <div class="bg-blue-50 p-3 rounded-lg">
+          <b>Event Inbox</b>
+          <p>Stores incoming events until a worker handles them.</p>
+        </div>
+        <div class="bg-amber-50 p-3 rounded-lg">
+          <b>Timers</b>
+          <p>Wake the agent at a future time or after a delay.</p>
+        </div>
+        <div class="bg-purple-50 p-3 rounded-lg">
+          <b>Memory</b>
+          <p>Stores useful information across agent runs.</p>
+        </div>
+        <div class="bg-rose-50 p-3 rounded-lg">
+          <b>Permissions</b>
+          <p>Define what the agent is allowed to access or change.</p>
+        </div>
+        <div class="bg-green-50 p-3 rounded-lg md:col-span-2">
+          <b>Outbox</b>
+          <p>Stores intended outgoing actions or messages for reliable delivery.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">3. Example workflow</h2>
+      <div class="space-y-2 mt-3">
+        <div class="bg-slate-200 p-3 rounded-lg">
+          <b>Event arrives</b>
+          <p>Customer replies to a support ticket.</p>
+        </div>
+        <div class="text-center font-bold text-slate-400">↓</div>
+        <div class="bg-blue-100 p-3 rounded-lg">
+          <b>Inbox stores event</b>
+          <p>Event receives a unique identifier and status.</p>
+        </div>
+        <div class="text-center font-bold text-slate-400">↓</div>
+        <div class="bg-purple-100 p-3 rounded-lg">
+          <b>Worker wakes agent</b>
+          <p>Agent retrieves the relevant conversation state.</p>
+        </div>
+        <div class="text-center font-bold text-slate-400">↓</div>
+        <div class="bg-amber-100 p-3 rounded-lg">
+          <b>Agent decides</b>
+          <p>Agent prepares a response or schedules follow-up.</p>
+        </div>
+        <div class="text-center font-bold text-slate-400">↓</div>
+        <div class="bg-green-100 p-3 rounded-lg">
+          <b>Outbox sends action</b>
+          <p>Message is delivered and tracked.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold">4. Production challenges</h2>
+      <div class="overflow-x-auto mt-3">
+        <table class="w-full border text-sm">
+          <tr class="bg-slate-200">
+            <th class="p-2 border">Problem</th>
+            <th class="p-2 border">Useful protection</th>
+          </tr>
+          <tr>
+            <td class="p-2 border">Event delivered twice</td>
+            <td class="p-2 border">Deduplicate using event ID.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Worker crashes</td>
+            <td class="p-2 border">Persist event state and resume safely.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Two workers process same user</td>
+            <td class="p-2 border">Use per-user serialization or a concurrency lock.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Message send outcome unclear</td>
+            <td class="p-2 border">Track delivery status and use idempotent sending where available.</td>
+          </tr>
+          <tr>
+            <td class="p-2 border">Agent wakes too often</td>
+            <td class="p-2 border">Batch or coalesce related events.</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="text-xl font-bold text-teal-700">5. Exam scenario</h2>
+      <p class="mt-2">
+        A customer-support agent receives webhook events. Sometimes the worker
+        crashes, and sometimes the webhook provider sends the same event twice.
+        The system must avoid losing events and duplicate actions.
+      </p>
+      <details class="mt-3 bg-teal-50 p-3 rounded-lg">
+        <summary class="font-bold cursor-pointer">Reveal best answer</summary>
+        <p class="mt-2">
+          Persist incoming events in a durable inbox, deduplicate using unique
+          event IDs, track processing state, and resume after worker failure.
+          Use a durable outbox and idempotent action handling for outgoing
+          side effects.
+        </p>
+      </details>
+    </div>
+
+    <div class="bg-slate-800 text-white rounded-xl p-5">
+      <h2 class="text-lg font-bold">Quick Revision</h2>
+      <p class="mt-2">
+        Inbox receives events. Timers schedule wake-ups. Memory persists
+        context. Permissions limit actions. Outbox tracks outgoing work.
+        Durable state and deduplication make always-on agents more reliable.
+      </p>
+    </div>
+  </main>
+
+  <footer class="text-center p-4 text-slate-500">
+    Claude CCAO-F Preparation | Page 80
+  </footer>
+</body>
+</html>

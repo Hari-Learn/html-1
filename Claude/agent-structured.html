@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>Claude Structured Outputs</title>
+</head>
+<body class="bg-slate-100 p-6 text-gray-800">
+<div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+<header class="bg-blue-700 text-white p-5 rounded-lg">
+<h1 class="text-2xl font-bold">Claude Rare Topic #4</h1>
+<p>Structured Outputs & JSON Reliability</p>
+</header>
+<section class="mt-6">
+<h2 class="text-xl font-bold text-blue-700">1. What is Structured Output?</h2>
+<p class="mt-2">It means generating responses in a predefined structure instead of ordinary free-form text.</p>
+<div class="bg-blue-50 p-4 rounded mt-3">
+<b>ELI10:</b> Instead of asking a student to write anything, give them a form with fixed boxes to fill.
+</div>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-lg">2. Example</h2>
+<pre class="bg-slate-900 text-green-300 p-4 rounded mt-2 text-sm overflow-x-auto">{
+  "name": "Arun",
+  "age": 25,
+  "city": "Chennai"
+}</pre>
+<p class="mt-2">A system can easily read these predictable fields.</p>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-lg">3. Why Use It?</h2>
+<ul class="list-disc ml-6 mt-2 space-y-2">
+<li>Reliable machine-readable responses.</li>
+<li>Easier integration with APIs.</li>
+<li>Consistent data extraction.</li>
+<li>Reduced formatting errors.</li>
+</ul>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-lg text-blue-700">4. Schema Validation</h2>
+<p class="mt-2">A schema defines which fields and data types are allowed.</p>
+<p class="bg-yellow-50 p-3 rounded mt-2">Example: age must be a number, not a sentence.</p>
+</section>
+<div class="mt-6 bg-red-50 border-l-4 border-red-500 p-4">
+<b>Exam Trap:</b>
+Valid JSON does not automatically mean correct information. Validate both structure and business rules.
+</div>
+<footer class="text-center text-gray-500 mt-6">CCAO-F | Claude Foundations</footer>
+</div>
+</body>
+</html>

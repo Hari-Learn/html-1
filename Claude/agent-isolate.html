@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude - Sandboxing</title>
+</head>
+<body class="bg-slate-100 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h1 class="text-2xl font-bold text-purple-700">AI Agent Sandboxing & Isolation</h1>
+    <p class="text-gray-500 mt-2">Advanced Claude Concept | Page 23</p>
+
+    <h2 class="text-xl font-semibold mt-6">1. What is Sandboxing?</h2>
+    <p class="mt-2">Sandboxing means running an agent's code or actions inside a restricted environment to limit what it can access or change.</p>
+    <div class="bg-purple-50 p-4 rounded mt-3">
+      <b>ELI10:</b> Like giving a child a separate play area instead of allowing them to access the entire house.
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">2. Why is it needed?</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Prevent accidental file deletion.</li>
+      <li>Limit access to sensitive information.</li>
+      <li>Control network access.</li>
+      <li>Reduce the impact of unsafe code.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-6">3. Example</h2>
+    <div class="bg-slate-100 p-4 rounded mt-3">
+      <p class="font-semibold">Task: Ask an agent to test a Python script.</p>
+      <div class="grid grid-cols-2 gap-3 mt-3">
+        <div class="bg-green-100 p-3 rounded">
+          <b>Allowed</b>
+          <p class="text-sm mt-1">Read test files, run code, write temporary output.</p>
+        </div>
+        <div class="bg-red-100 p-3 rounded">
+          <b>Blocked</b>
+          <p class="text-sm mt-1">Access personal documents, delete system files, use unauthorized network services.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">4. Important Isolation Controls</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>File-system restrictions.</li>
+      <li>Network restrictions.</li>
+      <li>CPU and memory limits.</li>
+      <li>Temporary execution environments.</li>
+      <li>Restricted user permissions.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-6">5. Sandbox vs Permission</h2>
+    <p class="mt-2">Permissions define what an agent is allowed to do. A sandbox provides a technical boundary that helps enforce restrictions.</p>
+
+    <div class="bg-amber-100 p-4 rounded mt-6">
+      <b>Exam Trap</b>
+      <p class="mt-1">A sandbox reduces risk but does not guarantee complete security. Combine isolation with permissions, monitoring, and validation.</p>
+    </div>
+  </div>
+</body>
+</html>

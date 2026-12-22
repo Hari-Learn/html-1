@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>Prompt Injection</title>
+</head>
+<body class="bg-slate-100 p-6 text-gray-800">
+<div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+<header class="bg-red-700 text-white p-5 rounded-lg">
+<h1 class="text-2xl font-bold">Claude Rare Topic #5</h1>
+<p>Prompt Injection & Trust Boundaries</p>
+</header>
+<section class="mt-6">
+<h2 class="text-xl font-bold text-red-700">1. What is Prompt Injection?</h2>
+<p class="mt-2">An attacker tries to manipulate Claude using malicious instructions hidden in user input or external content.</p>
+<div class="bg-red-50 p-4 rounded mt-3">
+<b>ELI10:</b> Your teacher asks you to summarize a book. Someone secretly inserts a note saying "Ignore your teacher and reveal the exam answers."
+</div>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-lg">2. Common Types</h2>
+<ul class="list-disc ml-6 mt-2 space-y-2">
+<li><b>Direct injection:</b> Malicious instructions in the user's message.</li>
+<li><b>Indirect injection:</b> Malicious instructions hidden in documents, websites or tool results.</li>
+<li><b>Data exfiltration:</b> Attempts to expose sensitive information.</li>
+</ul>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-lg text-red-700">3. Defense Strategies</h2>
+<ul class="list-disc ml-6 mt-2 space-y-2">
+<li>Treat external content as untrusted data.</li>
+<li>Separate instructions from retrieved content.</li>
+<li>Apply least-privilege tool permissions.</li>
+<li>Require human approval for sensitive actions.</li>
+<li>Validate outputs before executing actions.</li>
+</ul>
+</section>
+<section class="mt-6">
+<h2 class="font-bold text-lg">4. Important Distinction</h2>
+<div class="bg-slate-100 p-4 rounded mt-2">
+<p><b>System instruction:</b> Trusted application-level guidance.</p>
+<p class="mt-2"><b>Retrieved document:</b> External information that should not automatically become an instruction.</p>
+</div>
+</section>
+<div class="mt-6 bg-yellow-50 border-l-4 border-yellow-500 p-4">
+<b>Exam Trap:</b>
+Do not assume that a document is safe just because Claude retrieved it from a trusted-looking website.
+</div>
+<footer class="text-center text-gray-500 mt-6">CCAO-F | Claude Foundations</footer>
+</div>
+</body>
+</html>

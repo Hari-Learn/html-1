@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude MCP Security</title>
+</head>
+<body class="bg-slate-100 text-gray-800 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <header class="bg-purple-700 text-white p-5 rounded-lg">
+      <h1 class="text-2xl font-bold">Claude Rare Topic #2</h1>
+      <p>Tool Use, MCP & Security</p>
+    </header>
+
+    <section class="mt-6">
+      <h2 class="text-xl font-bold text-purple-700">1. What is MCP?</h2>
+      <p class="mt-2">Model Context Protocol is a standardized way for AI applications to connect with external tools and data sources.</p>
+      <div class="bg-purple-50 p-4 rounded mt-3">
+        <b>ELI10:</b> MCP is like a universal USB connector.
+        It helps Claude connect to different systems.
+      </div>
+    </section>
+
+    <section class="mt-6">
+      <h2 class="text-xl font-bold">2. Tool Calling</h2>
+      <ul class="list-disc ml-6 mt-2 space-y-2">
+        <li>Claude identifies a task requiring a tool.</li>
+        <li>Claude requests the tool call.</li>
+        <li>The application executes the tool.</li>
+        <li>The result is returned to Claude.</li>
+        <li>Claude generates a final response.</li>
+      </ul>
+    </section>
+
+    <section class="mt-6">
+      <h2 class="text-xl font-bold text-purple-700">3. Tool Security</h2>
+      <ul class="list-disc ml-6 mt-2 space-y-2">
+        <li>Use least-privilege permissions.</li>
+        <li>Validate tool inputs.</li>
+        <li>Require approval for sensitive actions.</li>
+        <li>Protect API keys and credentials.</li>
+        <li>Log tool activity for auditing.</li>
+      </ul>
+    </section>
+
+    <div class="mt-6 bg-red-50 border-l-4 border-red-500 p-4">
+      <h2 class="font-bold">Exam Trap</h2>
+      MCP does not automatically make every connected tool safe.
+      Permissions and validation are still required.
+    </div>
+
+    <footer class="text-center text-gray-500 mt-6">
+      CCAO-F | Claude Foundations
+    </footer>
+  </div>
+</body>
+</html>
