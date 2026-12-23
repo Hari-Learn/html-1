@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Incident Response and Recovery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 p-6">
+  <main class="max-w-4xl mx-auto bg-white rounded-xl shadow p-8">
+    <h1 class="text-3xl font-bold text-red-700">AI Incident Response & Recovery</h1>
+    <p class="text-sm text-slate-500 mt-2">Advanced Claude Concept | Page 41</p>
+
+    <div class="mt-6 bg-red-50 p-4 rounded-lg">
+      <h2 class="font-bold text-lg">1. What is an AI Incident?</h2>
+      <p class="mt-2">An AI incident is an unexpected event that affects an AI application's security, reliability, availability or output quality.</p>
+      <p class="mt-2"><b>ELI10:</b> Imagine a fire alarm in an office. You identify the problem, control the danger, fix it and make sure it does not happen again.</p>
+    </div>
+
+    <h2 class="text-xl font-bold mt-7">2. Examples of AI incidents</h2>
+    <div class="grid md:grid-cols-2 gap-4 mt-3">
+      <div class="border rounded-lg p-4">
+        <h3 class="font-bold text-red-700">Security incident</h3>
+        <p class="text-sm mt-2">An agent exposes confidential information in its response.</p>
+      </div>
+      <div class="border rounded-lg p-4">
+        <h3 class="font-bold text-red-700">Incorrect action</h3>
+        <p class="text-sm mt-2">An agent sends an unauthorised refund request.</p>
+      </div>
+      <div class="border rounded-lg p-4">
+        <h3 class="font-bold text-red-700">Service outage</h3>
+        <p class="text-sm mt-2">The AI application cannot access its model or tools.</p>
+      </div>
+      <div class="border rounded-lg p-4">
+        <h3 class="font-bold text-red-700">Quality degradation</h3>
+        <p class="text-sm mt-2">The system suddenly starts producing unreliable answers.</p>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-bold mt-7">3. Incident response lifecycle</h2>
+    <div class="space-y-3 mt-3">
+      <div class="bg-blue-50 p-4 rounded-lg">
+        <b>Step 1 — Detect</b>
+        <p class="text-sm mt-1">Identify unusual behaviour through alerts, logs and monitoring.</p>
+      </div>
+      <div class="bg-indigo-50 p-4 rounded-lg">
+        <b>Step 2 — Assess</b>
+        <p class="text-sm mt-1">Understand the impact, affected users and severity.</p>
+      </div>
+      <div class="bg-red-50 p-4 rounded-lg">
+        <b>Step 3 — Contain</b>
+        <p class="text-sm mt-1">Stop the harmful activity. Disable affected tools or agent permissions if necessary.</p>
+      </div>
+      <div class="bg-amber-50 p-4 rounded-lg">
+        <b>Step 4 — Recover</b>
+        <p class="text-sm mt-1">Restore a safe, tested version of the application or service.</p>
+      </div>
+      <div class="bg-green-50 p-4 rounded-lg">
+        <b>Step 5 — Learn</b>
+        <p class="text-sm mt-1">Investigate the root cause and introduce preventive improvements.</p>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-bold mt-7">4. Practical scenario</h2>
+    <p class="mt-2">Imagine a customer-support agent unexpectedly starts issuing refunds without proper approval.</p>
+    <div class="border rounded-lg p-4 mt-3">
+      <p><b>Detect:</b> Monitoring identifies unusual refund activity.</p>
+      <p class="mt-2"><b>Contain:</b> Disable the refund tool or revoke its permission.</p>
+      <p class="mt-2"><b>Investigate:</b> Review tool calls, prompts, approvals and audit logs.</p>
+      <p class="mt-2"><b>Recover:</b> Restore the corrected workflow and verify approval checks.</p>
+      <p class="mt-2"><b>Prevent:</b> Add stronger permissions, tests and alerts.</p>
+    </div>
+
+    <h2 class="text-xl font-bold mt-7">5. Important recovery techniques</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-2">
+      <li><b>Rollback:</b> Return to a previously stable application version.</li>
+      <li><b>Credential rotation:</b> Replace compromised API keys or secrets.</li>
+      <li><b>Checkpoint recovery:</b> Resume from a verified safe state.</li>
+      <li><b>Access restriction:</b> Temporarily reduce agent permissions.</li>
+      <li><b>Audit review:</b> Identify what happened and which actions were taken.</li>
+    </ul>
+
+    <h2 class="text-xl font-bold mt-7">6. What should be recorded?</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-2">
+      <li>Incident start and detection time.</li>
+      <li>Affected services, users and data.</li>
+      <li>Relevant logs and tool-call history.</li>
+      <li>Actions taken to contain and recover.</li>
+      <li>Root cause and corrective actions.</li>
+    </ul>
+
+    <div class="mt-7 bg-amber-50 border-l-4 border-amber-500 p-4 rounded">
+      <h2 class="font-bold text-amber-800">Exam Trap</h2>
+      <p class="mt-2">Do not immediately restart an agent after a security incident. First contain the risk, investigate the cause and verify that recovery is safe.</p>
+    </div>
+
+    <footer class="text-center text-xs text-slate-400 mt-8">Claude CCAO-F | Advanced Learning Series</footer>
+  </main>
+</body>
+</html>
