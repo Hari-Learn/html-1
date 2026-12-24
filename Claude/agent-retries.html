@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 57 - Idempotency</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <header class="bg-indigo-950 text-white p-8">
+    <p class="text-indigo-300">CLAUDE API • PAGE 57</p>
+    <h1 class="text-3xl font-bold mt-2">Idempotency & Safe Retries</h1>
+    <p class="mt-3 text-indigo-100">Prevent duplicate operations when requests are repeated.</p>
+  </header>
+
+  <main class="max-w-5xl mx-auto p-6 space-y-6">
+    <div class="bg-white rounded-xl p-6 shadow">
+      <h2 class="text-xl font-bold">1. What is Idempotency?</h2>
+      <p class="mt-2">Imagine clicking a payment button twice because the first click appears frozen.</p>
+      <p class="mt-2">Without protection, the system might charge you twice. Idempotency prevents that duplicate action.</p>
+      <div class="bg-indigo-50 p-4 rounded-lg mt-4">
+        <strong>ELI10:</strong> Pressing the same button repeatedly should produce the same final result, not repeat the action.
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl p-6 shadow">
+      <h2 class="text-xl font-bold">2. How Does It Work?</h2>
+      <div class="space-y-3 mt-4">
+        <div class="p-3 bg-slate-100 rounded">1. Client creates a unique request key.</div>
+        <div class="p-3 bg-slate-100 rounded">2. Client sends the request with that key.</div>
+        <div class="p-3 bg-slate-100 rounded">3. Server processes and stores the result.</div>
+        <div class="p-3 bg-slate-100 rounded">4. A repeated request with the same key returns the stored result.</div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl p-6 shadow">
+      <h2 class="text-xl font-bold">3. Example Request</h2>
+      <pre class="bg-slate-900 text-green-300 p-4 rounded-lg mt-3 overflow-x-auto"><code>POST /payments
+
+Idempotency-Key: payment-10025
+
+{
+  "customer_id": "C101",
+  "amount": 500
+}</code></pre>
+      <p class="mt-3">If the client retries with the same key, the server should not create another payment.</p>
+    </div>
+
+    <div class="bg-white rounded-xl p-6 shadow">
+      <h2 class="text-xl font-bold">4. Idempotency vs Retry</h2>
+      <div class="grid md:grid-cols-2 gap-4 mt-4">
+        <div class="bg-blue-50 p-4 rounded-lg">
+          <h3 class="font-bold">Retry</h3>
+          <p class="text-sm mt-2">Send a failed request again.</p>
+        </div>
+        <div class="bg-green-50 p-4 rounded-lg">
+          <h3 class="font-bold">Idempotency</h3>
+          <p class="text-sm mt-2">Prevent repeated requests from causing duplicate effects.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl p-6 shadow">
+      <h2 class="text-xl font-bold">5. Where Is This Useful?</h2>
+      <ul class="list-disc ml-6 mt-3 space-y-2">
+        <li>Payment processing</li>
+        <li>Refund operations</li>
+        <li>Customer account creation</li>
+        <li>Claude-connected business tools</li>
+        <li>Agent workflows that may retry actions</li>
+      </ul>
+    </div>
+
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-6">
+      <h2 class="font-bold">Remember</h2>
+      <p class="mt-2">A retry does not automatically mean an operation is safe to repeat. Use idempotency protection for operations that create or change important data.</p>
+    </div>
+  </main>
+
+  <footer class="text-center p-6 text-slate-500">Claude Learning Series • Page 57</footer>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
