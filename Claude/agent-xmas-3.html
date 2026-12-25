@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 62 - Christmas MCP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <header class="bg-indigo-950 text-white p-8 text-center">
+    <div class="text-5xl">🎄🔌</div>
+    <p class="text-indigo-300 mt-3">CLAUDE LEARNING • PAGE 62</p>
+    <h1 class="text-3xl font-bold mt-2">Christmas Gift Shop with MCP</h1>
+    <p class="mt-3">Understand how Claude connects to external systems.</p>
+  </header>
+
+  <main class="max-w-5xl mx-auto p-6 space-y-6">
+    <section class="bg-white p-6 rounded-xl shadow">
+      <h2 class="text-xl font-bold">1. Imagine a Christmas Gift Shop</h2>
+      <p class="mt-3">Claude can answer questions, but it does not automatically know the live stock of a gift shop.</p>
+      <div class="bg-indigo-50 p-4 rounded-lg mt-4">
+        <strong>ELI10:</strong> MCP is like a standard connection plug. It helps an AI application connect to external tools and information.
+      </div>
+    </section>
+
+    <section class="bg-white p-6 rounded-xl shadow">
+      <h2 class="text-xl font-bold">2. Understand the MCP Architecture</h2>
+      <div class="space-y-3 mt-4 text-center">
+        <div class="bg-purple-100 p-4 rounded-lg font-bold">Claude Application</div>
+        <div class="text-2xl">⬇️</div>
+        <div class="bg-blue-100 p-4 rounded-lg font-bold">MCP Client</div>
+        <div class="text-2xl">⬇️</div>
+        <div class="bg-amber-100 p-4 rounded-lg font-bold">MCP Server</div>
+        <div class="text-2xl">⬇️</div>
+        <div class="bg-green-100 p-4 rounded-lg font-bold">Gift Shop Database / API</div>
+      </div>
+      <p class="text-sm mt-3 text-slate-500">The MCP client and server communicate using the MCP protocol. The server exposes capabilities to the client.</p>
+    </section>
+
+    <section class="bg-white p-6 rounded-xl shadow">
+      <h2 class="text-xl font-bold">3. Three Important MCP Capabilities</h2>
+      <div class="space-y-3 mt-4">
+        <div class="bg-blue-50 p-4 rounded-lg">
+          <h3 class="font-bold">🔧 Tools</h3>
+          <p class="text-sm mt-1">Actions Claude can request, such as checking gift stock.</p>
+        </div>
+        <div class="bg-green-50 p-4 rounded-lg">
+          <h3 class="font-bold">📚 Resources</h3>
+          <p class="text-sm mt-1">Information Claude can access, such as a product catalogue.</p>
+        </div>
+        <div class="bg-amber-50 p-4 rounded-lg">
+          <h3 class="font-bold">📝 Prompts</h3>
+          <p class="text-sm mt-1">Reusable prompt templates offered by an MCP server.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 rounded-xl shadow">
+      <h2 class="text-xl font-bold">4. Example MCP Tool</h2>
+      <p class="mt-2">The gift shop server might expose a tool like this:</p>
+      <pre class="bg-slate-900 text-green-300 p-4 rounded-lg mt-3 overflow-x-auto"><code>{
+  "name": "check_gift_stock",
+  "description": "Check stock of a Christmas gift",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "gift_name": {
+        "type": "string"
+      }
+    },
+    "required": ["gift_name"]
+  }
+}</code></pre>
+      <p class="mt-3 text-sm">This is an illustrative tool definition, not a complete MCP server implementation.</p>
+    </section>
+
+    <section class="bg-white p-6 rounded-xl shadow">
+      <h2 class="text-xl font-bold">5. Example Conversation</h2>
+      <div class="space-y-3 mt-4">
+        <div class="bg-blue-50 p-4 rounded-lg"><strong>User:</strong> Is a teddy bear available?</div>
+        <div class="bg-purple-50 p-4 rounded-lg"><strong>Claude:</strong> I'll check the gift shop inventory.</div>
+        <div class="bg-amber-50 p-4 rounded-lg"><strong>MCP tool:</strong> check_gift_stock("Teddy Bear")</div>
+        <div class="bg-green-50 p-4 rounded-lg"><strong>Tool result:</strong> 12 teddy bears available.</div>
+        <div class="bg-blue-50 p-4 rounded-lg"><strong>Claude:</strong> Yes! There are 12 teddy bears in stock.</div>
+      </div>
+    </section>
+
+    <section class="bg-red-50 border border-red-200 p-6 rounded-xl">
+      <h2 class="font-bold">6. Security Reminder</h2>
+      <p class="mt-2">Checking stock is usually low risk. Placing an order or making a payment is a sensitive action. Use appropriate permissions and human approval where needed. Never expose API keys or customer information unnecessarily.</p>
+    </section>
+
+    <section class="bg-indigo-100 p-6 rounded-xl">
+      <h2 class="font-bold">🎄 Christmas Challenge</h2>
+      <p class="mt-2">Design an MCP server for Santa's workshop with three tools: check_gift_stock, get_delivery_status and create_gift_order. Which operation should require additional approval?</p>
+    </section>
+  </main>
+  <footer class="text-center p-6 text-slate-500">Merry Christmas • Claude Learning Page 62</footer>
+</body>
+</html>
