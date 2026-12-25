@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 61 - Santa's Delivery Agent</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <header class="bg-green-900 text-white p-8 text-center">
+    <div class="text-5xl">🛷🎁</div>
+    <p class="text-green-200 mt-3">CLAUDE LEARNING • PAGE 61</p>
+    <h1 class="text-3xl font-bold mt-2">Santa's AI Delivery Agent</h1>
+    <p class="mt-3">Understand how AI agents plan and use tools.</p>
+  </header>
+
+  <main class="max-w-5xl mx-auto p-6 space-y-6">
+    <section class="bg-white p-6 rounded-xl shadow">
+      <h2 class="text-xl font-bold">1. Chatbot vs AI Agent</h2>
+      <div class="grid md:grid-cols-2 gap-4 mt-4">
+        <div class="bg-blue-50 p-4 rounded-lg">
+          <h3 class="font-bold">💬 Chatbot</h3>
+          <p class="mt-2 text-sm">You ask where a gift is. It tells you the delivery status.</p>
+        </div>
+        <div class="bg-green-50 p-4 rounded-lg">
+          <h3 class="font-bold">🤖 AI Agent</h3>
+          <p class="mt-2 text-sm">It checks the order, checks the delivery status and prepares an update.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 rounded-xl shadow">
+      <h2 class="text-xl font-bold">2. Give the Agent a Goal</h2>
+      <div class="bg-green-50 p-4 rounded-lg mt-3">
+        <strong>Goal:</strong> Deliver all Christmas gifts to the correct addresses before the holiday deadline.
+      </div>
+      <p class="mt-3">The agent must break this goal into smaller steps.</p>
+    </section>
+
+    <section class="bg-white p-6 rounded-xl shadow">
+      <h2 class="text-xl font-bold">3. The Agentic Loop</h2>
+      <div class="space-y-3 mt-4">
+        <div class="bg-blue-50 p-4 rounded-lg"><strong>1. Plan</strong><p class="text-sm mt-1">Identify gifts and delivery addresses.</p></div>
+        <div class="text-center">⬇️</div>
+        <div class="bg-amber-50 p-4 rounded-lg"><strong>2. Act</strong><p class="text-sm mt-1">Call tools to check orders and delivery details.</p></div>
+        <div class="text-center">⬇️</div>
+        <div class="bg-purple-50 p-4 rounded-lg"><strong>3. Observe</strong><p class="text-sm mt-1">Read the tool responses.</p></div>
+        <div class="text-center">⬇️</div>
+        <div class="bg-green-50 p-4 rounded-lg"><strong>4. Verify</strong><p class="text-sm mt-1">Confirm the delivery status before reporting.</p></div>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 rounded-xl shadow">
+      <h2 class="text-xl font-bold">4. What Are Tools?</h2>
+      <p class="mt-2">Tools allow the agent to interact with external systems.</p>
+      <div class="overflow-x-auto mt-4">
+        <table class="w-full text-sm border-collapse">
+          <tr class="bg-slate-200"><th class="p-3 text-left">Tool</th><th class="p-3 text-left">Purpose</th></tr>
+          <tr class="border-b"><td class="p-3">get_order()</td><td class="p-3">Find the gift order.</td></tr>
+          <tr class="border-b"><td class="p-3">check_stock()</td><td class="p-3">Check gift availability.</td></tr>
+          <tr class="border-b"><td class="p-3">track_delivery()</td><td class="p-3">Find delivery progress.</td></tr>
+          <tr><td class="p-3">send_notification()</td><td class="p-3">Send a delivery update.</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 rounded-xl shadow">
+      <h2 class="text-xl font-bold">5. Human Approval</h2>
+      <p class="mt-2">Should the agent change a delivery address automatically?</p>
+      <div class="bg-amber-50 p-4 rounded-lg mt-3">
+        No. It should request human approval before making important changes.
+      </div>
+      <p class="text-sm mt-3">This is called Human-in-the-Loop (HITL).</p>
+    </section>
+
+    <section class="bg-green-100 p-6 rounded-xl">
+      <h2 class="font-bold">🎄 Christmas Challenge</h2>
+      <p class="mt-2">Santa has 100 gift orders. Design an agent that checks stock, tracks delivery and asks for approval before changing an address.</p>
+    </section>
+  </main>
+  <footer class="text-center p-6 text-slate-500">Merry Christmas • Claude Learning Page 61</footer>
+</body>
+</html>
