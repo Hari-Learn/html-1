@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude - Deployment Strategies</title>
+</head>
+<body class="bg-slate-100 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h1 class="text-2xl font-bold text-teal-700">Agent Deployment Strategies</h1>
+    <p class="text-gray-500 mt-2">Advanced Claude Concept | Page 39</p>
+
+    <h2 class="text-xl font-semibold mt-6">1. What is Deployment?</h2>
+    <p class="mt-2">Deployment means making a tested AI application or updated agent workflow available for real users.</p>
+    <div class="bg-teal-50 p-4 rounded mt-3">
+      <b>ELI10:</b> Before opening a new shop to everyone, you may first invite a small group to test the experience.
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">2. Common Deployment Strategies</h2>
+    <div class="space-y-3 mt-3">
+      <div class="bg-blue-50 p-3 rounded">
+        <b>Big Bang Deployment</b>
+        <p class="text-sm mt-1">Release the new version to everyone at once.</p>
+      </div>
+      <div class="bg-green-50 p-3 rounded">
+        <b>Canary Deployment</b>
+        <p class="text-sm mt-1">Release to a small percentage of users first and monitor the results.</p>
+      </div>
+      <div class="bg-yellow-50 p-3 rounded">
+        <b>Blue-Green Deployment</b>
+        <p class="text-sm mt-1">Maintain two environments and switch traffic to the new environment after validation.</p>
+      </div>
+      <div class="bg-purple-50 p-3 rounded">
+        <b>Rolling Deployment</b>
+        <p class="text-sm mt-1">Gradually update application instances instead of replacing everything at once.</p>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">3. Canary Deployment Example</h2>
+    <div class="bg-slate-100 p-4 rounded mt-3">
+      <div class="bg-green-100 p-3 rounded text-center font-bold">New Claude Agent Version</div>
+      <div class="grid grid-cols-2 gap-3 mt-3">
+        <div class="bg-blue-100 p-3 rounded text-center">
+          <b>5%</b>
+          <p class="text-sm">New version</p>
+        </div>
+        <div class="bg-slate-200 p-3 rounded text-center">
+          <b>95%</b>
+          <p class="text-sm">Existing version</p>
+        </div>
+      </div>
+      <p class="text-sm mt-3">If quality and reliability are acceptable, gradually increase new-version traffic.</p>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">4. What should be monitored?</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Response accuracy.</li>
+      <li>Tool execution failures.</li>
+      <li>Latency and token consumption.</li>
+      <li>Safety and policy violations.</li>
+      <li>User feedback and escalation rate.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-6">5. What is Rollback?</h2>
+    <p class="mt-2">Rollback means switching back to a previously stable version when the new deployment causes problems.</p>
+
+    <div class="bg-amber-100 p-4 rounded mt-6">
+      <b>Exam Trap</b>
+      <p class="mt-1">A successful technical deployment does not guarantee good AI behaviour. Evaluate answer quality, safety and tool performance before expanding traffic.</p>
+    </div>
+  </div>
+</body>
+</html>

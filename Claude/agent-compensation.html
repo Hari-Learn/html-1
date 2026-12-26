@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude - Transaction Management</title>
+</head>
+<body class="bg-slate-100 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h1 class="text-2xl font-bold text-purple-700">Transaction Management & Compensation</h1>
+    <p class="text-gray-500 mt-2">Advanced Claude Concept | Page 38</p>
+
+    <h2 class="text-xl font-semibold mt-6">1. What is a Transaction?</h2>
+    <p class="mt-2">A transaction is a group of operations treated as one logical unit of work.</p>
+    <div class="bg-purple-50 p-4 rounded mt-3">
+      <b>ELI10:</b> When transferring money, the amount should leave one account and reach the other. You should not lose the money halfway.
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">2. What is the Saga Pattern?</h2>
+    <p class="mt-2">The Saga pattern manages a long-running business process using multiple smaller transactions and compensating actions when something fails.</p>
+
+    <h2 class="text-xl font-semibold mt-6">3. Practical Example: Online Shopping</h2>
+    <div class="space-y-2 mt-3">
+      <div class="bg-blue-100 p-3 rounded">Step 1: Reserve product</div>
+      <div class="bg-green-100 p-3 rounded">Step 2: Process payment</div>
+      <div class="bg-yellow-100 p-3 rounded">Step 3: Arrange delivery</div>
+      <div class="bg-red-100 p-3 rounded">Step 4: Delivery booking fails</div>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">4. What is Compensation?</h2>
+    <p class="mt-2">A compensating action attempts to reverse or offset an earlier completed business operation.</p>
+    <div class="bg-green-50 p-4 rounded mt-3">
+      <b>Possible recovery:</b>
+      <ul class="list-disc ml-5 mt-2 space-y-1">
+        <li>Release reserved product.</li>
+        <li>Initiate payment refund.</li>
+        <li>Inform the customer.</li>
+      </ul>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">5. Important Difference</h2>
+    <div class="grid grid-cols-2 gap-3 mt-3">
+      <div class="bg-blue-50 p-3 rounded">
+        <b>Rollback</b>
+        <p class="text-sm mt-2">Database transaction changes can be undone before commit.</p>
+      </div>
+      <div class="bg-purple-50 p-3 rounded">
+        <b>Compensation</b>
+        <p class="text-sm mt-2">A separate business action offsets an already completed operation.</p>
+      </div>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">6. Why is this important for AI agents?</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Agents may call several external tools.</li>
+      <li>One operation may succeed while another fails.</li>
+      <li>Recovery needs to account for completed actions.</li>
+      <li>Financial operations need careful verification.</li>
+    </ul>
+
+    <div class="bg-amber-100 p-4 rounded mt-6">
+      <b>Exam Trap</b>
+      <p class="mt-1">A compensation is not always an exact reversal. A refund, for example, may take time and may need its own confirmation.</p>
+    </div>
+  </div>
+</body>
+</html>

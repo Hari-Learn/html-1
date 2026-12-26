@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude - Multi Tenant Architecture</title>
+</head>
+<body class="bg-slate-100 p-6">
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h1 class="text-2xl font-bold text-blue-700">Multi-Tenant AI Architecture</h1>
+    <p class="text-gray-500 mt-2">Advanced Claude Concept | Page 34</p>
+
+    <h2 class="text-xl font-semibold mt-6">1. What is Multi-Tenancy?</h2>
+    <p class="mt-2">Multi-tenancy means multiple customers or organizations use the same application infrastructure while their data and access remain isolated.</p>
+    <div class="bg-blue-50 p-4 rounded mt-3">
+      <b>ELI10:</b> Imagine an apartment building. Everyone shares the building, but each family has a separate locked house.
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">2. Example: AI Customer Support</h2>
+    <div class="grid grid-cols-2 gap-3 mt-3">
+      <div class="bg-green-50 p-4 rounded">
+        <b>Company A</b>
+        <p class="text-sm mt-2">Customer records, prompts and conversation history.</p>
+      </div>
+      <div class="bg-purple-50 p-4 rounded">
+        <b>Company B</b>
+        <p class="text-sm mt-2">Separate customer records, prompts and conversation history.</p>
+      </div>
+    </div>
+    <div class="bg-slate-200 p-3 rounded text-center mt-3">
+      Shared AI application infrastructure
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">3. What is Context Isolation?</h2>
+    <p class="mt-2">Context isolation ensures one user's or tenant's private information does not enter another user's AI conversation.</p>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Separate conversation histories.</li>
+      <li>Tenant-specific knowledge retrieval.</li>
+      <li>Separate access permissions.</li>
+      <li>Validate tenant identity on every request.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-6">4. Common Security Failure</h2>
+    <div class="bg-red-50 p-4 rounded mt-3">
+      <p><b>Wrong behaviour:</b> Company A asks about its customer orders, but the AI retrieves Company B's records.</p>
+      <p class="mt-2"><b>Correct behaviour:</b> Enforce tenant-level authorization before retrieving any records.</p>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6">5. Important Controls</h2>
+    <ul class="list-disc ml-6 mt-2 space-y-1">
+      <li>Tenant ID validation.</li>
+      <li>Database access restrictions.</li>
+      <li>Isolated cache keys.</li>
+      <li>Tenant-aware retrieval filters.</li>
+      <li>Access-controlled logs and storage.</li>
+    </ul>
+
+    <div class="bg-amber-100 p-4 rounded mt-6">
+      <b>Exam Trap</b>
+      <p class="mt-1">A system prompt saying "Do not reveal another customer's data" is not enough. Enforce isolation at the application and data-access layers.</p>
+    </div>
+  </div>
+</body>
+</html>
