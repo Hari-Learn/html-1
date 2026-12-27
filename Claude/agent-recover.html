@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page 69 - API Error Handling</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<header class="bg-blue-950 text-white p-8">
+<p class="text-blue-300">CLAUDE LEARNING • PAGE 69</p>
+<h1 class="text-3xl font-bold mt-2">API Error Handling & Recovery</h1>
+<p class="mt-3">Learn how to handle failures in Claude-powered applications.</p>
+</header>
+<main class="max-w-5xl mx-auto p-6 space-y-6">
+<section class="bg-white p-6 rounded-xl shadow">
+<h2 class="text-xl font-bold">1. What Is Error Handling?</h2>
+<p class="mt-3">Imagine a customer using your AI application. Suddenly, the Claude API becomes unavailable.</p>
+<div class="bg-blue-50 p-4 rounded-lg mt-4">
+<strong>ELI10:</strong> Error handling means preparing your application for situations when something goes wrong.
+</div>
+</section>
+<section class="bg-white p-6 rounded-xl shadow">
+<h2 class="text-xl font-bold">2. Common API Errors</h2>
+<div class="overflow-x-auto mt-4">
+<table class="w-full text-sm text-left">
+<tr class="bg-slate-200"><th class="p-3">Status</th><th class="p-3">Meaning</th><th class="p-3">Action</th></tr>
+<tr class="border-b"><td class="p-3">400</td><td class="p-3">Invalid request</td><td class="p-3">Check input</td></tr>
+<tr class="border-b"><td class="p-3">401</td><td class="p-3">Authentication failure</td><td class="p-3">Check API key</td></tr>
+<tr class="border-b"><td class="p-3">403</td><td class="p-3">Permission denied</td><td class="p-3">Check access</td></tr>
+<tr class="border-b"><td class="p-3">429</td><td class="p-3">Rate limit exceeded</td><td class="p-3">Wait and retry</td></tr>
+<tr><td class="p-3">500</td><td class="p-3">Server error</td><td class="p-3">Retry carefully</td></tr>
+</table>
+<p class="text-xs text-slate-500 mt-2">These are common HTTP responses; actual API errors may include additional details.</p>
+</div>
+</section>
+<section class="bg-white p-6 rounded-xl shadow">
+<h2 class="text-xl font-bold">3. What Is Exception Handling?</h2>
+<p class="mt-2">It allows your application to catch errors instead of unexpectedly stopping.</p>
+<pre class="bg-slate-900 text-green-300 p-4 rounded-lg mt-3 overflow-x-auto"><code>try:
+    response = call_claude_api()
+    print(response)
+
+except Exception as error:
+    print("Something went wrong")
+    log_error(error)</code></pre>
+<p class="mt-3 text-sm">This is a simplified Python example.</p>
+</section>
+<section class="bg-white p-6 rounded-xl shadow">
+<h2 class="text-xl font-bold">4. Retry and Fallback</h2>
+<div class="grid md:grid-cols-2 gap-4 mt-4">
+<div class="bg-blue-50 p-4 rounded-lg">
+<h3 class="font-bold">Retry</h3>
+<p class="text-sm mt-2">Try the request again for temporary failures, using backoff and retry limits.</p>
+</div>
+<div class="bg-green-50 p-4 rounded-lg">
+<h3 class="font-bold">Fallback</h3>
+<p class="text-sm mt-2">Show a saved FAQ or allow the user to contact support if the AI service is unavailable.</p>
+</div>
+</div>
+</section>
+<section class="bg-white p-6 rounded-xl shadow">
+<h2 class="text-xl font-bold">5. Mainframe Security Example</h2>
+<p class="mt-3">Imagine a Claude application analysing RACF violation reports.</p>
+<ul class="list-disc ml-6 mt-3 space-y-2">
+<li>File upload fails: show an error.</li>
+<li>Claude API times out: retry safely.</li>
+<li>Invalid report format: request a valid file.</li>
+<li>Service unavailable: allow manual analysis.</li>
+</ul>
+</section>
+<section class="bg-amber-50 p-6 rounded-xl">
+<h2 class="font-bold">Practice Challenge</h2>
+<p class="mt-2">Your Claude API returns HTTP 429. Should your application retry immediately, wait, or stop permanently? Explain your choice.</p>
+</section>
+</main>
+<footer class="text-center p-6 text-slate-500">Claude Learning Series • Page 69</footer>
+</body>
+</html>
