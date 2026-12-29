@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Embeddings and Vector Databases</title>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<header class="bg-purple-900 text-white p-6">
+  <h1 class="text-2xl font-bold">Embeddings and Vector Databases</h1>
+  <p class="text-purple-200 mt-2">Page 76 · How AI understands similar meanings</p>
+</header>
+
+<main class="max-w-4xl mx-auto p-6 space-y-6">
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">1. What is an Embedding?</h2>
+    <p class="mt-2">An embedding converts text into a list of numbers called a vector.</p>
+    <p class="mt-2">ELI10: Imagine converting a sentence into a mathematical fingerprint that represents its meaning.</p>
+    <div class="bg-slate-900 text-green-300 p-4 rounded-lg mt-3 text-sm">
+      Text: "I love playing football."<br><br>
+      Example vector:<br>
+      [0.21, 0.84, 0.13, 0.67, ...]
+    </div>
+    <p class="text-sm text-slate-500 mt-2">Illustrative numbers only. Actual embeddings contain many dimensions.</p>
+  </div>
+
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">2. Why are Embeddings useful?</h2>
+    <p class="mt-2">Traditional keyword search looks for matching words. Embedding-based search can find text with similar meanings even when the exact words differ.</p>
+    <div class="grid md:grid-cols-2 gap-3 mt-4">
+      <div class="bg-red-50 p-4 rounded-lg">
+        <b>Question</b>
+        <p class="mt-2 text-sm">How do I reset my password?</p>
+      </div>
+      <div class="bg-green-50 p-4 rounded-lg">
+        <b>Possible matching document</b>
+        <p class="mt-2 text-sm">Instructions for changing your login credentials.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">3. What is a Vector Database?</h2>
+    <p class="mt-2">A vector database stores embeddings and helps retrieve vectors that are similar to a search query.</p>
+    <div class="bg-purple-50 p-4 rounded-lg mt-3">
+      <p class="font-bold">Think of a library:</p>
+      <ul class="list-disc pl-6 mt-2 space-y-2">
+        <li>Books represent your documents.</li>
+        <li>Each book section is converted into an embedding.</li>
+        <li>The vector database stores those embeddings.</li>
+        <li>A search finds sections with similar meanings.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">4. How does the search work?</h2>
+    <div class="bg-slate-900 text-green-300 p-4 rounded-lg text-sm mt-3">
+      1. User asks a question.<br><br>
+      2. An embedding model converts the question into a vector.<br><br>
+      3. Vector database compares it with stored vectors.<br><br>
+      4. Similar document sections are retrieved.<br><br>
+      5. Retrieved text is sent to Claude.<br><br>
+      6. Claude generates the final answer.
+    </div>
+  </div>
+
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">5. Common Technologies</h2>
+    <div class="grid md:grid-cols-2 gap-3 mt-3">
+      <div class="bg-blue-50 p-4 rounded-lg">
+        <b>Pinecone</b>
+        <p class="text-sm mt-1">Managed vector database.</p>
+      </div>
+      <div class="bg-green-50 p-4 rounded-lg">
+        <b>Chroma</b>
+        <p class="text-sm mt-1">Vector database often used in development.</p>
+      </div>
+      <div class="bg-yellow-50 p-4 rounded-lg">
+        <b>FAISS</b>
+        <p class="text-sm mt-1">Library for efficient similarity search.</p>
+      </div>
+      <div class="bg-purple-50 p-4 rounded-lg">
+        <b>Weaviate</b>
+        <p class="text-sm mt-1">Vector database with search capabilities.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-purple-50 p-5 rounded-xl">
+    <h2 class="font-bold text-lg">6. Practice Challenge</h2>
+    <p class="mt-2">A user searches for "car repair". Your document says "vehicle maintenance". Can an embedding search find it?</p>
+    <p class="font-bold mt-2">Answer: Yes, it may find it because the meanings are related. Retrieval quality depends on the embedding model and search configuration.</p>
+  </div>
+</main>
+
+<footer class="text-center p-5 text-sm text-slate-500">Claude Learning Series · Page 76</footer>
+</body>
+</html>
