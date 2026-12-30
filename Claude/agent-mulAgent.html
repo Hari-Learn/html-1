@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude Multi-Agent Systems</title>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<header class="bg-purple-950 text-white p-6">
+  <h1 class="text-2xl font-bold">Claude Agents and Multi-Agent Systems</h1>
+  <p class="text-purple-200 mt-2">Page 79 · Multiple AI agents working together</p>
+</header>
+
+<main class="max-w-4xl mx-auto p-6 space-y-6">
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">1. What is an AI Agent?</h2>
+    <p class="mt-2">A chatbot mainly responds to questions. An AI agent can work towards a goal by planning steps, using tools and checking results.</p>
+    <div class="grid md:grid-cols-2 gap-3 mt-4">
+      <div class="bg-blue-50 p-4 rounded-lg">
+        <b>Chatbot</b>
+        <p class="text-sm mt-2">User: Find my order.</p>
+        <p class="text-sm">Bot: Here is how to track an order.</p>
+      </div>
+      <div class="bg-green-50 p-4 rounded-lg">
+        <b>AI Agent</b>
+        <p class="text-sm mt-2">User: Find my order.</p>
+        <p class="text-sm">Agent: Searches the order system and reports the status.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">2. What is a Multi-Agent System?</h2>
+    <p class="mt-2">Instead of one agent doing everything, multiple specialized agents work together.</p>
+    <p class="mt-2">Think of a company team. One person plans, another researches, another performs the work, and another checks the result.</p>
+  </div>
+
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">3. Example of Agent Roles</h2>
+    <div class="space-y-3 mt-3">
+      <div class="bg-blue-50 p-4 rounded-lg">
+        <b>Planner Agent</b>
+        <p class="text-sm mt-1">Breaks the user's goal into smaller tasks.</p>
+      </div>
+      <div class="bg-green-50 p-4 rounded-lg">
+        <b>Research Agent</b>
+        <p class="text-sm mt-1">Collects information from approved sources.</p>
+      </div>
+      <div class="bg-yellow-50 p-4 rounded-lg">
+        <b>Executor Agent</b>
+        <p class="text-sm mt-1">Performs authorized operations using tools.</p>
+      </div>
+      <div class="bg-purple-50 p-4 rounded-lg">
+        <b>Reviewer Agent</b>
+        <p class="text-sm mt-1">Checks whether the result meets requirements.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">4. Multi-Agent Workflow</h2>
+    <div class="bg-purple-50 p-4 rounded-lg text-center space-y-2 mt-3">
+      <div class="bg-white p-3 rounded font-bold">User gives a goal</div>
+      <div>↓</div>
+      <div class="bg-white p-3 rounded font-bold">Planner Agent</div>
+      <div>↓</div>
+      <div class="grid grid-cols-2 gap-2">
+        <div class="bg-white p-3 rounded font-bold">Research Agent</div>
+        <div class="bg-white p-3 rounded font-bold">Executor Agent</div>
+      </div>
+      <div>↓</div>
+      <div class="bg-white p-3 rounded font-bold">Reviewer Agent</div>
+      <div>↓</div>
+      <div class="bg-green-100 p-3 rounded font-bold">Final Result</div>
+    </div>
+  </div>
+
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">5. Practical Mainframe Example</h2>
+    <p class="mt-2">Goal: Investigate why a user cannot access a dataset.</p>
+    <div class="bg-slate-900 text-green-300 p-4 rounded-lg mt-3 text-sm">
+      Planner: Breaks the investigation into steps.<br><br>
+      Research: Retrieves relevant access and violation information.<br><br>
+      Executor: Requests approved read-only system checks.<br><br>
+      Reviewer: Checks the findings and identifies missing evidence.<br><br>
+      Final: Presents a troubleshooting summary.
+    </div>
+    <p class="mt-3 text-sm">Sensitive access changes should remain subject to normal authorization and approval processes.</p>
+  </div>
+
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">6. Benefits and Challenges</h2>
+    <div class="grid md:grid-cols-2 gap-3 mt-3">
+      <div class="bg-green-50 p-4 rounded-lg">
+        <b>Benefits</b>
+        <ul class="list-disc pl-5 text-sm mt-2">
+          <li>Specialized responsibilities</li>
+          <li>Parallel work</li>
+          <li>Independent review</li>
+        </ul>
+      </div>
+      <div class="bg-red-50 p-4 rounded-lg">
+        <b>Challenges</b>
+        <ul class="list-disc pl-5 text-sm mt-2">
+          <li>Higher cost</li>
+          <li>Coordination issues</li>
+          <li>Incorrect handoffs</li>
+          <li>More complex debugging</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-purple-50 p-5 rounded-xl">
+    <h2 class="font-bold text-lg">7. Practice Challenge</h2>
+    <p class="mt-2">A research agent collects data, but another agent must check whether the data is reliable.</p>
+    <p class="font-bold mt-2">Which agent should do this?</p>
+    <p class="mt-2">Answer: The Reviewer or Evaluator Agent.</p>
+  </div>
+</main>
+
+<footer class="text-center p-5 text-sm text-slate-500">Claude Learning Series · Page 79</footer>
+</body>
+</html>
