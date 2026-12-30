@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Claude Skills</title>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<header class="bg-emerald-950 text-white p-6">
+  <h1 class="text-2xl font-bold">Claude Skills and Reusable Workflows</h1>
+  <p class="text-emerald-200 mt-2">Page 80 · Teaching Claude how to perform repeatable tasks</p>
+</header>
+
+<main class="max-w-4xl mx-auto p-6 space-y-6">
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">1. What is a Claude Skill?</h2>
+    <p class="mt-2">A Skill is a reusable package of instructions and supporting resources that helps Claude perform a particular type of task.</p>
+    <p class="mt-2">ELI10: Imagine giving an employee a standard operating procedure (SOP). Every time the task comes up, they can follow the same process.</p>
+  </div>
+
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">2. Why use Skills?</h2>
+    <ul class="list-disc pl-6 mt-3 space-y-2">
+      <li>Reuse instructions for repeated tasks.</li>
+      <li>Maintain consistent output formats.</li>
+      <li>Share standard working procedures.</li>
+      <li>Reduce the need to repeat long instructions.</li>
+    </ul>
+  </div>
+
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">3. Example Skill Structure</h2>
+    <p class="mt-2">A Skill can contain instructions, reference documents and scripts or other supporting resources.</p>
+    <div class="bg-slate-900 text-green-300 p-4 rounded-lg mt-3 text-sm">
+      mainframe-audit-skill/<br>
+      ├── SKILL.md<br>
+      ├── references/<br>
+      │   └── audit-checklist.md<br>
+      └── scripts/<br>
+          └── report-helper.py
+    </div>
+    <p class="text-sm mt-3">This is an illustrative structure. Exact supported files and loading behavior depend on the Skill environment.</p>
+  </div>
+
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">4. Example: Mainframe Audit Skill</h2>
+    <p class="mt-2">Imagine you want Claude to help prepare an access review report.</p>
+    <div class="bg-blue-50 p-4 rounded-lg mt-3">
+      <b>Skill instructions:</b>
+      <ol class="list-decimal pl-6 mt-2 space-y-2 text-sm">
+        <li>Read the supplied access review data.</li>
+        <li>Identify privileged accounts.</li>
+        <li>Highlight missing approval evidence.</li>
+        <li>Organize findings in a standard table.</li>
+        <li>Never invent missing evidence.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">5. Skill vs Prompt vs MCP Tool</h2>
+    <div class="overflow-x-auto mt-3">
+      <table class="w-full text-sm border-collapse">
+        <tr class="bg-slate-200">
+          <th class="p-3 text-left">Concept</th>
+          <th class="p-3 text-left">Purpose</th>
+        </tr>
+        <tr class="border-b">
+          <td class="p-3 font-bold">Prompt</td>
+          <td class="p-3">Tells Claude what to do in a particular request.</td>
+        </tr>
+        <tr class="border-b">
+          <td class="p-3 font-bold">Skill</td>
+          <td class="p-3">Provides reusable instructions and resources for a type of task.</td>
+        </tr>
+        <tr class="border-b">
+          <td class="p-3 font-bold">MCP Tool</td>
+          <td class="p-3">Provides a way to request an external action or operation.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h2 class="text-xl font-bold">6. When should a Skill be used?</h2>
+    <div class="space-y-3 mt-3">
+      <div class="bg-green-50 p-4 rounded-lg">
+        <b>Good use case</b>
+        <p class="text-sm mt-1">Preparing the same monthly audit report format repeatedly.</p>
+      </div>
+      <div class="bg-yellow-50 p-4 rounded-lg">
+        <b>Another use case</b>
+        <p class="text-sm mt-1">Reviewing documents using a standard company checklist.</p>
+      </div>
+      <div class="bg-red-50 p-4 rounded-lg">
+        <b>Not a replacement for security</b>
+        <p class="text-sm mt-1">A Skill cannot independently grant permissions or guarantee secure execution of sensitive actions.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-emerald-50 p-5 rounded-xl">
+    <h2 class="font-bold text-lg">7. Practice Challenge</h2>
+    <p class="mt-2">Every month you ask Claude to prepare a privileged access review report using the same format and checklist.</p>
+    <p class="font-bold mt-2">What can help make this repeatable?</p>
+    <p class="mt-2">Answer: A reusable Skill containing the report instructions, checklist and supporting references.</p>
+  </div>
+</main>
+
+<footer class="text-center p-5 text-sm text-slate-500">Claude Learning Series · Page 80</footer>
+</body>
+</html>
